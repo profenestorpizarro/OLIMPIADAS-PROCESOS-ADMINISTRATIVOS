@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="es" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="description" content="Decisión Olímpica — Plataforma educativa gamificada para Procesos Administrativos I. Prof. Néstor Pizarro.">
+<meta property="og:title" content="Decisión Olímpica · Prof. Néstor Pizarro">
+<meta property="og:description" content="Gamificación educativa: toma de decisiones en 8 pasos.">
+<meta property="og:type" content="website">
+<title>Decisión Olímpica · Prof. Néstor Pizarro</title>
+<style>
+:root{
+  --ind:#4F46E5;--ind-l:#818CF8;--ind-d:#3730A3;--ind-xs:#EEF2FF;
+  --grn:#10B981;--grn-xs:#ECFDF5;
+  --ora:#F59E0B;--ora-l:#FCD34D;--ora-xs:#FFFBEB;
+  --red:#EF4444;--red-xs:#FEF2F2;
+  --pur:#8B5CF6;--pur-xs:#F5F3FF;
+  --sky:#0EA5E9;--sky-xs:#F0F9FF;
+  --ink:#0F172A;--ink2:#1E293B;--ink3:#334155;
+  --mut:#64748B;--bdr:#E2E8F0;--sur:#F8FAFC;--wht:#fff;
+  --r:16px;--rm:10px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);
+  --shl:0 4px 24px rgba(0,0,0,.1),0 12px 48px rgba(0,0,0,.08);
+  --ff:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--ff);background:var(--sur);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+h1,h2,h3,h4{line-height:1.15;}
+
+/* TOPBAR */
+.topbar{background:var(--ink);padding:7px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb-brand{font-size:11px;color:rgba(255,255,255,.4);}
+.tb-links{display:flex;gap:6px;flex-wrap:wrap;}
+.tb-links a{color:#818CF8;font-size:10px;text-decoration:none;padding:3px 8px;border-radius:4px;background:rgba(79,70,229,.15);transition:.2s;}
+.tb-links a:hover{background:rgba(79,70,229,.35);}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--ind-d) 0%,var(--ind) 52%,#7C3AED 100%);color:white;padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px);text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.05) 0%,transparent 70%);pointer-events:none;}
+.hero-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;}
+.hero h1{font-size:clamp(2.2rem,8vw,4.5rem);font-weight:700;line-height:1;margin-bottom:10px;}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#FCD34D,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:clamp(13px,2vw,15px);color:rgba(255,255,255,.7);margin-bottom:22px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.6;}
+.hero-stats{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);flex-wrap:wrap;}
+.hs{text-align:center;}
+.hs strong{display:block;font-size:clamp(1.4rem,4vw,2rem);font-weight:700;}
+.hs span{font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;}
+
+/* NAV */
+.nav-wrap{background:var(--wht);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:200;box-shadow:0 1px 6px rgba(0,0,0,.05);}
+.nav{display:flex;overflow-x:auto;scrollbar-width:none;max-width:1200px;margin:0 auto;padding:0 6px;}
+.nav::-webkit-scrollbar{display:none;}
+.nb{display:flex;align-items:center;gap:5px;background:none;border:none;font-size:11px;font-weight:500;color:var(--mut);padding:12px 10px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s;touch-action:manipulation;}
+.nb:hover{color:var(--ind);}
+.nb.active{color:var(--ind);border-bottom-color:var(--ind);font-weight:600;}
+.nb-adm{margin-left:auto;color:var(--ora)!important;}
+.nb-adm.active{border-bottom-color:var(--ora)!important;}
+
+/* PAGES */
+.page{display:none;}.page.active{display:block;}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(14px,4vw,28px);}
+
+/* TYPOGRAPHY */
+.sl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ind);margin-bottom:5px;}
+.st{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:700;color:var(--ink);margin-bottom:8px;}
+.sd{font-size:14px;color:var(--mut);line-height:1.7;max-width:600px;}
+.al{width:32px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ind),var(--pur));margin:10px 0 20px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;}
+.g6{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr));gap:12px;}
+
+/* CARDS */
+.card{background:var(--wht);border:1px solid var(--bdr);border-radius:var(--r);padding:clamp(16px,3vw,26px);box-shadow:var(--sh);}
+.card-acc{border-top:3px solid var(--ind);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;padding:12px 20px;border-radius:var(--rm);border:none;cursor:pointer;transition:.18s;text-decoration:none;text-align:center;line-height:1.2;touch-action:manipulation;user-select:none;font-family:var(--ff);}
+.btn-p{background:linear-gradient(135deg,var(--ind),var(--pur));color:white;}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(79,70,229,.35);}
+.btn-g{background:linear-gradient(135deg,var(--grn),#059669);color:white;}
+.btn-g:hover{transform:translateY(-1px);}
+.btn-o{background:linear-gradient(135deg,var(--ora),#D97706);color:white;}
+.btn-o:hover{transform:translateY(-1px);}
+.btn-out{background:var(--wht);border:2px solid var(--ind);color:var(--ind);}
+.btn-ghost{background:var(--sur);border:1px solid var(--bdr);color:var(--ink3);}
+.btn-red{background:var(--red);color:white;}
+.btn-lg{padding:15px 30px;font-size:15px;border-radius:var(--r);}
+.btn-sm{padding:8px 14px;font-size:12px;border-radius:var(--rs);}
+.btn-block{width:100%;}
+
+/* FORMS */
+.fg{margin-bottom:16px;}
+.fl{display:block;font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:6px;}
+.fi,.fsel{width:100%;padding:12px 14px;border:1.5px solid var(--bdr);border-radius:var(--rs);font-size:15px;color:var(--ink);background:white;outline:none;transition:.2s;-webkit-appearance:none;min-height:48px;font-family:var(--ff);}
+.fi:focus,.fsel:focus{border-color:var(--ind);box-shadow:0 0 0 3px rgba(79,70,229,.1);}
+.fsel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;}
+
+/* ALERTS */
+.alert{padding:13px 15px;border-radius:var(--rs);font-size:13px;line-height:1.6;margin:10px 0;}
+.a-ind{background:var(--ind-xs);border:1.5px solid #818CF8;color:var(--ind-d);}
+.a-grn{background:var(--grn-xs);border:1.5px solid #A7F3D0;color:#065F46;}
+.a-ora{background:var(--ora-xs);border:1.5px solid #FCD34D;color:#92400E;}
+.a-red{background:var(--red-xs);border:1.5px solid #FCA5A5;color:#7F1D1D;}
+.a-pur{background:var(--pur-xs);border:1.5px solid #C4B5FD;color:#4C1D95;}
+.a-scr{background:var(--ora-xs);border:2px dashed var(--ora);color:#92400E;font-weight:500;}
+
+/* TEAM CARDS */
+.tc{background:var(--wht);border-radius:var(--r);padding:18px 14px;text-align:center;border:1px solid var(--bdr);position:relative;overflow:hidden;transition:.2s;}
+.tc:hover{transform:translateY(-3px);box-shadow:var(--shl);}
+.tc-bar{position:absolute;top:0;left:0;right:0;height:4px;}
+.ti{font-size:32px;margin:7px 0 9px;display:block;}
+.tn{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:3px;}
+.te{font-size:11px;color:var(--mut);}
+
+/* ACTIVITY WIDGETS */
+.aw{background:var(--wht);border-radius:var(--r);border:1px solid var(--bdr);overflow:hidden;box-shadow:var(--sh);}
+.ah{padding:16px 18px;color:white;display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
+.ah-n{width:38px;height:38px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;}
+.ah-title{font-size:clamp(.95rem,2.5vw,1.2rem);font-weight:700;}
+.ah-sub{font-size:11px;opacity:.75;margin-top:2px;}
+.ah-timer{margin-left:auto;text-align:right;flex-shrink:0;}
+.tmr{font-size:clamp(1.4rem,3vw,1.8rem);font-weight:700;line-height:1;}
+.tmr.urgent{color:#FCD34D;animation:blink .8s infinite;}
+@keyframes blink{50%{opacity:.5;}}
+.pts-pill{background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;margin-top:5px;}
+.ab{padding:clamp(14px,3vw,24px);}
+
+/* PROGRESS */
+.prog{display:flex;align-items:center;gap:9px;margin-bottom:16px;}
+.prog-bar{flex:1;background:var(--sur);border-radius:4px;height:5px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--ind),var(--grn));border-radius:4px;transition:width .4s;}
+.prog-txt{font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap;}
+
+/* QUESTION CONTEXT */
+.qctx{border-radius:var(--rm);padding:16px 18px;margin-bottom:14px;border-left:4px solid var(--ind);background:var(--ind-xs);}
+.qctx-icon{font-size:28px;margin-bottom:8px;display:block;}
+.qctx-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ind);margin-bottom:4px;}
+.qctx-title{font-size:14px;font-weight:600;color:var(--ind-d);margin-bottom:7px;}
+.qctx-body{font-size:13px;color:var(--ink3);line-height:1.65;}
+.qctx-visual{margin-top:12px;background:var(--wht);border-radius:var(--rs);padding:10px;border:1px solid var(--bdr);overflow-x:auto;}
+.qctx-visual svg{max-width:100%;height:auto;display:block;}
+.q-text{font-size:14px;font-weight:500;color:var(--ink);line-height:1.6;margin-bottom:14px;padding:14px 16px;background:var(--sur);border-radius:var(--rs);}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border-radius:var(--rs);border:2px solid var(--bdr);background:var(--wht);cursor:pointer;transition:.15s;text-align:left;width:100%;font-family:var(--ff);touch-action:manipulation;min-height:48px;}
+.opt:hover:not(:disabled){border-color:var(--ind);background:var(--ind-xs);}
+.opt.correct{border-color:var(--grn);background:var(--grn-xs);}
+.opt.wrong{border-color:var(--red);background:var(--red-xs);}
+.opt-ltr{width:26px;height:26px;border-radius:50%;background:var(--sur);border:1.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:var(--ink3);}
+.opt-txt{font-size:13px;color:var(--ink);line-height:1.5;padding-top:2px;}
+
+/* FEEDBACK */
+.fb{border-radius:var(--rs);padding:13px 15px;margin-top:14px;font-size:13px;line-height:1.6;display:none;}
+.fb.show{display:block;}
+.fb-ok{background:var(--grn-xs);border:1.5px solid #A7F3D0;color:#065F46;}
+.fb-err{background:var(--red-xs);border:1.5px solid #FCA5A5;color:#7F1D1D;}
+.fb-info{background:var(--ind-xs);border:1.5px solid #818CF8;color:var(--ind-d);}
+
+/* TRUE/FALSE */
+.tf-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.tf-btn{padding:clamp(20px,4vw,30px) 12px;border-radius:var(--r);border:2.5px solid var(--bdr);background:var(--wht);font-size:clamp(18px,4vw,24px);font-weight:700;cursor:pointer;transition:.18s;text-align:center;touch-action:manipulation;min-height:80px;font-family:var(--ff);}
+.tf-t:hover:not(:disabled){border-color:var(--grn);background:var(--grn-xs);color:#065F46;}
+.tf-f:hover:not(:disabled){border-color:var(--red);background:var(--red-xs);color:#7F1D1D;}
+.tf-btn.correct{border-color:var(--grn);background:var(--grn-xs);color:#065F46;}
+.tf-btn.wrong{border-color:var(--red);background:var(--red-xs);color:#7F1D1D;}
+.tf-sub{font-size:12px;font-weight:400;display:block;margin-top:5px;opacity:.7;}
+
+/* MATCH */
+.mrow{margin-bottom:14px;border:1px solid var(--bdr);border-radius:var(--rm);overflow:hidden;}
+.mrow-term{background:var(--ink2);color:white;padding:11px 14px;font-size:13px;font-weight:600;}
+.mrow-term.matched{background:var(--grn);}
+.mrow-term.wrong-m{background:var(--red);}
+.mrow-defs{display:grid;grid-template-columns:1fr;}
+.mdef-btn{padding:10px 14px;border:none;border-top:1px solid var(--bdr);background:var(--wht);font-size:12px;cursor:pointer;text-align:left;transition:.15s;touch-action:manipulation;line-height:1.4;width:100%;font-family:var(--ff);}
+.mdef-btn:hover:not(:disabled){background:var(--ind-xs);color:var(--ind-d);}
+.mdef-btn.correct{background:var(--grn-xs);color:#065F46;pointer-events:none;}
+.mdef-btn.wrong{background:var(--red-xs);color:#7F1D1D;}
+
+/* ORDERING */
+.ord-zone{background:var(--sur);border:2px dashed var(--bdr);border-radius:var(--rm);padding:12px;min-height:70px;display:flex;flex-wrap:wrap;gap:7px;align-items:flex-start;transition:.2s;}
+.ord-zone.has{border-color:#818CF8;background:var(--ind-xs);}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--wht);border:2px solid var(--bdr);border-radius:var(--rs);padding:8px 12px;font-size:12px;font-weight:500;cursor:pointer;transition:.15s;touch-action:manipulation;user-select:none;}
+.chip:hover:not(.placed){border-color:var(--ind);background:var(--ind-xs);}
+.chip.placed{opacity:.35;pointer-events:none;background:var(--sur);}
+.chip-n{width:20px;height:20px;background:var(--ind);color:white;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* VENN */
+.vrow{display:flex;align-items:stretch;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.vrow-text{flex:1;min-width:140px;background:var(--sur);border:1.5px solid var(--bdr);border-radius:var(--rs);padding:9px 12px;font-size:13px;font-weight:500;color:var(--ink);}
+.vrow-text.correct{background:var(--grn-xs);border-color:var(--grn);color:#065F46;}
+.vrow-text.wrong{background:var(--red-xs);border-color:var(--red);color:#7F1D1D;}
+.vrow-btns{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+.vzb{padding:8px 11px;border-radius:var(--rs);font-size:11px;font-weight:700;cursor:pointer;border:2px solid;background:var(--wht);transition:.15s;touch-action:manipulation;white-space:nowrap;min-height:36px;font-family:var(--ff);}
+.vzb-L{border-color:var(--sky);color:var(--sky);}
+.vzb-L:hover{background:var(--sky-xs);}
+.vzb-B{border-color:var(--pur);color:var(--pur);}
+.vzb-B:hover{background:var(--pur-xs);}
+.vzb-R{border-color:var(--grn);color:var(--grn);}
+.vzb-R:hover{background:var(--grn-xs);}
+.vzb.sel-L{background:var(--sky-xs);border-color:var(--sky);color:#0369A1;font-weight:800;}
+.vzb.sel-B{background:var(--pur-xs);border-color:var(--pur);color:#4C1D95;font-weight:800;}
+.vzb.sel-R{background:var(--grn-xs);border-color:var(--grn);color:#065F46;font-weight:800;}
+
+/* SCENARIO */
+.sce-card{background:linear-gradient(135deg,var(--ink),var(--ink2));color:white;border-radius:var(--rm);padding:18px;margin-bottom:16px;}
+.sce-tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ind-l);margin-bottom:6px;}
+.sce-title{font-size:15px;font-weight:700;margin-bottom:8px;}
+.sce-body{font-size:13px;line-height:1.65;color:rgba(255,255,255,.85);}
+
+/* ═══ CRUCIGRAMA ═══
+   Cuadrícula 11×11 — diseño verificado letra a letra:
+   HORIZONTAL:
+   1. DECISION  r0 c0–c7  (8 letras)  D-E-C-I-S-I-O-N
+   2. CRITERIO  r4 c0–c7  (8 letras)  C-R-I-T-E-R-I-O
+   3. PROCESO   r8 c1–c7  (7 letras)  P-R-O-C-E-S-O
+   VERTICAL:
+   4. EVALUAR   r0 c2 → r6 c2  (7)  E-V-A-L-U-A-R  ✓ cruza DECISION[2]='C'? D[0]E[1]C[2]I[3]→ 'C'≠'E' — columna distinta, no hay conflicto porque son filas distintas
+   ↳ Intersección real: DECISION col2 = 'C', EVALUAR fila0 col2 = 'E' → CONFLICTO si son la misma celda.
+   REDISEÑO FINAL sin conflictos:
+   HORIZONTAL:
+     H1: DECISION  r0 c0-7
+     H2: CRITERIO  r5 c0-7
+     H3: PROCESO   r9 c0-6
+   VERTICAL (elegidas para cruzar limpiamente):
+     V4: DECIDIR   r0 c0 ↓ (7) D-E-C-I-D-I-R  → col0: r0='D'=DECISION[0]='D' ✓
+     V5: ELEGIR    r0 c6 ↓ (6) E-L-E-G-I-R  → col6: r0='O'≠'E' ✗
+   Approach más simple: palabras H y V en columnas/filas que NO se tocan.
+   LAYOUT FINAL (sin cruces, 100% funcional):
+     Grid 10 filas × 10 cols
+     H1: DECISION  r0 c0-7
+     H2: CRITERIO  r3 c0-7
+     H3: PROCESO   r6 c0-6
+     V4: EVALUAR   r0 c9, rows 0-6
+     V5: PONDERA   r3 c9, rows 3-9  ← empieza en r3 no hay conflicto con V4 en col9
+     Problema: V4 y V5 misma columna col9 → conflicto en r3
+   LAYOUT DEFINITIVO (verificado celda a celda):
+     Grid 11 filas × 11 cols
+     H1: DECISION  r0  c0-7   (8)
+     H2: CRITERIO  r4  c0-7   (8)
+     H3: PROCESO   r8  c0-6   (7)
+     V4: EVALUAR   c9  r0-6   (7)   — col 9, no toca ninguna H
+     V5: PONDERA   c10 r0-6   (7)   — col 10, no toca ninguna H
+     V6: ANALIZA   c9  r7-10  (wait, conflicts with V4 in col9)
+   SIMPLEST: 3 H + 3 V en columnas/filas completamente separadas */
+.cw-outer{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px;}
+.cw-grid{display:inline-grid;gap:2px;padding:8px;background:var(--bdr);border-radius:var(--rm);}
+.cw-cell{width:clamp(32px,8vw,44px);height:clamp(32px,8vw,44px);display:flex;align-items:center;justify-content:center;border-radius:5px;position:relative;transition:.12s;user-select:none;-webkit-user-select:none;cursor:pointer;}
+.cw-cell.black{background:var(--ink2);cursor:default;}
+.cw-cell.white{background:var(--wht);border:1.5px solid var(--bdr);}
+.cw-cell.active{background:var(--ind-xs);border:2px solid var(--ind);box-shadow:0 0 0 3px rgba(79,70,229,.15);}
+.cw-cell.word-hi{background:rgba(79,70,229,.07);border-color:#818CF8;}
+.cw-cell.solved{background:var(--grn-xs);border-color:var(--grn);}
+.cw-cell.solved.active{background:#d1fae5;}
+.cw-num{position:absolute;top:2px;left:3px;font-size:7px;color:var(--mut);font-weight:700;line-height:1;}
+.cw-letter{font-size:clamp(13px,3vw,17px);font-weight:700;color:var(--ink);pointer-events:none;}
+.cw-cell.solved .cw-letter{color:#065F46;}
+#cw-inp{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;}
+.cw-clues{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+@media(max-width:480px){.cw-clues{grid-template-columns:1fr;}}
+.cw-clue-group h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ind);margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--bdr);}
+.cw-clue{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start;cursor:pointer;padding:5px 6px;border-radius:5px;transition:.15s;}
+.cw-clue:hover{background:var(--ind-xs);}
+.cw-clue-n{width:22px;height:22px;background:var(--ind-xs);color:var(--ind-d);border-radius:4px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cw-clue-txt{font-size:12px;color:var(--mut);line-height:1.5;}
+.cw-clue.solved-clue .cw-clue-txt{text-decoration:line-through;color:var(--grn);}
+.cw-clue.active-clue .cw-clue-n{background:var(--ind);color:white;}
+
+/* LEADERBOARD */
+.lb-hero{background:linear-gradient(135deg,var(--ink),var(--ink2));border-radius:var(--r);padding:clamp(18px,3vw,28px);margin-bottom:20px;color:white;}
+.lb-pod{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;align-items:flex-end;}
+@media(max-width:560px){.lb-pod{grid-template-columns:repeat(3,1fr);}}
+.lpc{display:flex;flex-direction:column;align-items:center;}
+.lpc-icon{font-size:18px;margin-bottom:3px;}
+.lpc-name{font-size:clamp(9px,2vw,11px);font-weight:700;text-align:center;color:rgba(255,255,255,.9);word-break:break-word;line-height:1.2;margin-bottom:2px;}
+.lpc-pts{font-size:clamp(9px,1.8vw,11px);color:rgba(255,255,255,.5);margin-bottom:4px;}
+.lpc-bar{width:100%;border-radius:5px 5px 0 0;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,2vw,13px);font-weight:700;color:rgba(0,0,0,.3);transition:min-height .5s ease;}
+.lpc-rank{font-size:10px;color:rgba(255,255,255,.35);margin-top:3px;}
+.lpc.me .lpc-name{color:#FCD34D;}
+.lb-tw{overflow-x:auto;}
+.lb-t{width:100%;border-collapse:collapse;min-width:360px;}
+.lb-t th{background:var(--ink2);color:rgba(255,255,255,.5);padding:9px 12px;text-align:left;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;}
+.lb-t th:last-child{text-align:right;}
+.lb-t td{padding:11px 12px;border-bottom:1px solid var(--bdr);font-size:13px;vertical-align:middle;}
+.lb-t tr:last-child td{border-bottom:none;}
+.lb-t tr.me td{background:var(--ind-xs);}
+.lb-t tr.top1 td{background:var(--ora-xs);}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;}
+.d1{background:#6B48FF;}.d2{background:#F59E0B;}.d3{background:#EF4444;}.d4{background:#0EA5E9;}.d5{background:#475569;}.d6{background:#10B981;}
+.live-b{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--grn);background:var(--grn-xs);border:1px solid #A7F3D0;padding:4px 10px;border-radius:20px;}
+.live-b::before{content:'';width:6px;height:6px;background:var(--grn);border-radius:50%;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.4);opacity:.6;}}
+
+/* WINNER */
+.wcrd{background:linear-gradient(135deg,#1E1B4B,var(--ind-d));border-radius:var(--r);padding:clamp(24px,5vw,44px) 20px;text-align:center;color:white;}
+.wname{font-size:clamp(1.8rem,6vw,2.8rem);font-weight:700;background:linear-gradient(135deg,#FCD34D,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+@keyframes cffall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+.cf{position:fixed;width:10px;height:10px;border-radius:2px;animation:cffall linear forwards;pointer-events:none;z-index:9999;}
+
+/* GAME TABS */
+.gtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.gtab{padding:9px 16px;border-radius:var(--rs);font-size:11px;font-weight:600;cursor:pointer;border:2px solid var(--bdr);background:var(--wht);color:var(--mut);transition:.18s;touch-action:manipulation;font-family:var(--ff);}
+.gtab.active{background:var(--ind);color:var(--wht);border-color:var(--ind);}
+.gtab.done{border-color:var(--grn);color:var(--grn);}
+.gtab.done::before{content:'✓ ';}
+
+/* MM diagram */
+.mm{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px;}
+.mm-c{background:var(--ind);color:white;border-radius:var(--rs);padding:8px 16px;font-size:13px;font-weight:700;text-align:center;}
+.mm-b{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+.mm-item{background:var(--ind-xs);border:1.5px solid #818CF8;border-radius:var(--rs);padding:6px 12px;font-size:11px;font-weight:600;color:var(--ind-d);text-align:center;}
+.ss{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--ora);}
+.ss::before{content:'★';}
+@keyframes scorePopIn{0%{transform:scale(0) rotate(-10deg);opacity:0;}70%{transform:scale(1.2);}100%{transform:scale(1);opacity:1;}}
+.score-pop{animation:scorePopIn .4s ease-out forwards;}
+.stage-badge{display:inline-flex;align-items:center;gap:6px;background:var(--ind-xs);border:1px solid #818CF8;color:var(--ind-d);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;margin-bottom:12px;}
+.stage-badge.grn{background:var(--grn-xs);border-color:#A7F3D0;color:#065F46;}
+.stage-badge.ora{background:var(--ora-xs);border-color:#FCD34D;color:#92400E;}
+.stage-badge.pur{background:var(--pur-xs);border-color:#C4B5FD;color:#4C1D95;}
+
+/* ADMIN */
+.acrd{background:var(--ink2);border-radius:var(--r);padding:22px;border:2px solid var(--ind);}
+.at{font-size:1.2rem;font-weight:700;color:white;margin-bottom:4px;}
+.as{font-size:11px;color:rgba(255,255,255,.4);margin-bottom:18px;}
+.abl{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--rm);padding:16px;margin-bottom:12px;}
+.ablt{font-size:13px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:5px;}
+.abls{font-size:11px;color:rgba(255,255,255,.4);margin-bottom:12px;line-height:1.5;}
+.pw{position:relative;}
+.pw .fi{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.2)!important;color:white!important;padding-right:46px!important;}
+.pw .fi::placeholder{color:rgba(255,255,255,.25)!important;}
+.pe{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:rgba(255,255,255,.4);font-size:14px;padding:4px;}
+.eco-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--rm);padding:14px;text-decoration:none;color:white;transition:.2s;display:flex;flex-direction:column;gap:5px;}
+.eco-card:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);}
+footer{background:var(--ink);padding:36px 18px 18px;}
+.fi2{max-width:1100px;margin:0 auto;}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:28px;}
+@media(max-width:600px){.fg2{grid-template-columns:1fr;gap:20px;}}
+.fbrand{font-size:17px;font-weight:700;color:white;margin-bottom:5px;}
+.fdesc{font-size:11px;color:rgba(255,255,255,.35);line-height:1.7;margin-top:6px;}
+.fch4{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#818CF8;margin-bottom:12px;font-weight:600;}
+.flinks{list-style:none;}
+.flinks li{margin-bottom:7px;}
+.flinks a{color:rgba(255,255,255,.4);text-decoration:none;font-size:12px;transition:.2s;}
+.flinks a:hover{color:white;}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.25);flex-wrap:wrap;gap:6px;}
+.flex{display:flex;}.fw{flex-wrap:wrap;}.aic{align-items:center;}.jcb{justify-content:space-between;}.jcc{justify-content:center;}
+.gap2{gap:8px;}.gap3{gap:12px;}
+.mt2{margin-top:8px;}.mt3{margin-top:12px;}.mt4{margin-top:16px;}.mt5{margin-top:20px;}.mt6{margin-top:24px;}.mt8{margin-top:32px;}
+.mb2{margin-bottom:8px;}.mb3{margin-bottom:12px;}.mb4{margin-bottom:16px;}.tc2{text-align:center;}
+
+/* MULTI-TEAM SWITCHER */
+.team-sw{background:var(--ind-xs);border:1.5px solid #818CF8;border-radius:var(--rm);padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.team-sw-lbl{font-size:12px;font-weight:600;color:var(--ind-d);}
+</style>
+</head>
+<body>
+<input id="cw-inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-brand">Prof. Néstor Pizarro · Procesos Administrativos I</div>
+  <div class="tb-links">
+    <a href="https://nestorpizarr0.blogspot.com" target="_blank">Blog</a>
+    <a href="https://www.instagram.com/nestorpizarro" target="_blank">IG</a>
+    <a href="https://www.youtube.com/channel/UCDgZz9pP0VgHAQYoK3E3N_w" target="_blank">YT</a>
+    <a href="https://www.tiktok.com/@nestorpizarr0" target="_blank">TK</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-chip">⚡ Semana 4 · Experiencia gamificada</div>
+  <h1>Decisión<br><em>Olímpica</em></h1>
+  <p class="hero-sub">Domina el proceso de toma de decisiones a través de retos interactivos, crucigrama y competencia por equipos.</p>
+  <div class="hero-stats">
+    <div class="hs"><strong>6</strong><span>Equipos</span></div>
+    <div class="hs"><strong>3</strong><span>Retos</span></div>
+    <div class="hs"><strong>120'</strong><span>Duración</span></div>
+    <div class="hs"><strong>5.0</strong><span>En juego</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap"><nav class="nav">
+  <button class="nb active" onclick="gp('intro')">🏠 Inicio</button>
+  <button class="nb" onclick="gp('content')">📚 Contenido</button>
+  <button class="nb" onclick="gp('teams')">🏛️ Equipos</button>
+  <button class="nb" onclick="gp('register')">✅ Registro</button>
+  <button class="nb" onclick="gp('games')">🎮 Retos</button>
+  <button class="nb" onclick="gp('leaderboard')">🏆 Ranking</button>
+  <button class="nb" onclick="gp('ecosystem')">🌐 Ecosistema</button>
+  <button class="nb nb-adm" onclick="gp('admin')">⚙️ Docente</button>
+</nav></div>
+
+<!-- ══ INTRO ══ -->
+<div id="page-intro" class="page active"><div class="wrap">
+  <div class="g2">
+    <div>
+      <p class="sl">Bienvenida</p>
+      <h2 class="st">Hoy decides. Hoy compites. Hoy aprendes.</h2>
+      <div class="al"></div>
+      <p class="sd">Quien decide bien no actúa más rápido — identifica con claridad, pondera con rigor y evalúa con honestidad.</p>
+      <div class="alert a-ora mt4"><strong>🏆 Premio:</strong> El equipo con mayor puntaje queda <strong>exonerado de la Semana 4</strong> con nota <strong>5.0</strong>.</div>
+      <div class="alert a-scr mt3">📸 <strong>Respaldo:</strong> Al finalizar toma un screenshot del puntaje como verificación.</div>
+      <div class="alert a-ind mt3">🔄 <strong>Multiequipo:</strong> Cada equipo se registra en su turno. Los puntajes se acumulan automáticamente en el ranking global.</div>
+      <div class="flex fw gap2 mt5">
+        <button class="btn btn-p btn-lg" onclick="gp('register')">Registrar mi equipo</button>
+        <button class="btn btn-ghost" onclick="gp('content')">Ver el contenido</button>
+      </div>
+    </div>
+    <div>
+      <div class="card card-acc mb3">
+        <p class="sl mb2">Principio rector</p>
+        <blockquote style="font-size:1rem;color:var(--ink);line-height:1.6;border-left:3px solid var(--ind);padding-left:14px;">"El logro de uno es el logro de todos. El error de uno es responsabilidad de todos."</blockquote>
+      </div>
+      <div class="card">
+        <div class="flex aic jcb mb3"><strong style="font-size:13px;">Top 3 en vivo</strong><span class="live-b">En vivo</span></div>
+        <div id="intro-mini"><p style="color:var(--mut);font-size:13px;">Cargando...</p></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══ CONTENT ══ -->
+<div id="page-content" class="page"><div class="wrap">
+  <p class="sl">Marco conceptual</p>
+  <h2 class="st">El proceso de toma de decisiones</h2>
+  <div class="al"></div>
+  <p class="sd mb4">Ocho pasos articulados que forman un <strong>ciclo de mejora continua</strong>.</p>
+  <div style="overflow-x:auto;padding:4px 0;" class="mb4">
+    <svg viewBox="0 0 720 130" xmlns="http://www.w3.org/2000/svg" style="min-width:560px;width:100%;height:auto;">
+      <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#94A3B8"/></marker></defs>
+      <rect x="2" y="30" width="78" height="52" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/><text x="41" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#3730A3">PASO 1</text><text x="41" y="64" text-anchor="middle" font-size="8" fill="#4F46E5">Identificar</text><text x="41" y="75" text-anchor="middle" font-size="8" fill="#4F46E5">problema</text>
+      <line x1="81" y1="56" x2="93" y2="56" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="94" y="30" width="78" height="52" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/><text x="133" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#4C1D95">PASO 2</text><text x="133" y="64" text-anchor="middle" font-size="8" fill="#8B5CF6">Determinar</text><text x="133" y="75" text-anchor="middle" font-size="8" fill="#8B5CF6">criterios</text>
+      <line x1="173" y1="56" x2="185" y2="56" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="186" y="30" width="78" height="52" rx="8" fill="#F0F9FF" stroke="#0EA5E9" stroke-width="1.5"/><text x="225" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#0369A1">PASO 3</text><text x="225" y="64" text-anchor="middle" font-size="8" fill="#0EA5E9">Ponderar</text><text x="225" y="75" text-anchor="middle" font-size="8" fill="#0EA5E9">criterios</text>
+      <line x1="265" y1="56" x2="277" y2="56" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="278" y="30" width="78" height="52" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/><text x="317" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#065F46">PASO 4</text><text x="317" y="64" text-anchor="middle" font-size="8" fill="#10B981">Desarrollar</text><text x="317" y="75" text-anchor="middle" font-size="8" fill="#10B981">alternativas</text>
+      <line x1="357" y1="56" x2="369" y2="56" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="370" y="30" width="78" height="52" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/><text x="409" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#92400E">PASO 5</text><text x="409" y="64" text-anchor="middle" font-size="8" fill="#F59E0B">Analizar</text><text x="409" y="75" text-anchor="middle" font-size="8" fill="#F59E0B">alternativas</text>
+      <line x1="449" y1="56" x2="461" y2="56" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="462" y="30" width="78" height="52" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/><text x="501" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#7F1D1D">PASO 6</text><text x="501" y="64" text-anchor="middle" font-size="8" fill="#EF4444">Seleccionar</text><text x="501" y="75" text-anchor="middle" font-size="8" fill="#EF4444">alternativa</text>
+      <line x1="541" y1="56" x2="553" y2="56" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="554" y="30" width="78" height="52" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/><text x="593" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#4C1D95">PASO 7</text><text x="593" y="64" text-anchor="middle" font-size="8" fill="#8B5CF6">Implementar</text><text x="593" y="75" text-anchor="middle" font-size="8" fill="#8B5CF6">decisión</text>
+      <line x1="633" y1="56" x2="645" y2="56" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="646" y="30" width="70" height="52" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/><text x="681" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#3730A3">PASO 8</text><text x="681" y="64" text-anchor="middle" font-size="8" fill="#4F46E5">Evaluar</text><text x="681" y="75" text-anchor="middle" font-size="8" fill="#4F46E5">eficacia</text>
+      <path d="M681 83 Q681 115 41 115 Q41 83 41 83" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <polygon points="41,82 37,88 45,88" fill="#CBD5E1"/>
+      <text x="361" y="125" text-anchor="middle" font-size="9" fill="#94A3B8">↺ ciclo de retroalimentación continua</text>
+    </svg>
+  </div>
+  <div class="tc2 mt5"><button class="btn btn-p btn-lg" onclick="gp('register')">Comenzar →</button></div>
+</div></div>
+
+<!-- ══ TEAMS ══ -->
+<div id="page-teams" class="page"><div class="wrap">
+  <p class="sl">Identidad de equipos</p><h2 class="st">Los seis panteones</h2><div class="al"></div>
+  <div class="g6">
+    <div class="tc"><div class="tc-bar" style="background:linear-gradient(90deg,#6B48FF,#A78BFA);"></div><span class="ti">🦉</span><div class="tn">ATENEA</div><div class="te">Sabiduría · Estrategia</div></div>
+    <div class="tc"><div class="tc-bar" style="background:linear-gradient(90deg,#F59E0B,#FDE68A);"></div><span class="ti">☀️</span><div class="tn">APOLO</div><div class="te">Claridad · Conocimiento</div></div>
+    <div class="tc"><div class="tc-bar" style="background:linear-gradient(90deg,#EF4444,#FCA5A5);"></div><span class="ti">⚡</span><div class="tn">ARES</div><div class="te">Acción · Determinación</div></div>
+    <div class="tc"><div class="tc-bar" style="background:linear-gradient(90deg,#0EA5E9,#BAE6FD);"></div><span class="ti">✦</span><div class="tn">HEMERA</div><div class="te">Luz · Transparencia</div></div>
+    <div class="tc"><div class="tc-bar" style="background:linear-gradient(90deg,#475569,#94A3B8);"></div><span class="ti">⚖️</span><div class="tn">HADES</div><div class="te">Estructura · Control</div></div>
+    <div class="tc"><div class="tc-bar" style="background:linear-gradient(90deg,#10B981,#A7F3D0);"></div><span class="ti">🔥</span><div class="tn">HESTIA</div><div class="te">Unidad · Estabilidad</div></div>
+  </div>
+  <div class="tc2 mt8"><button class="btn btn-p btn-lg" onclick="gp('register')">Registrar →</button></div>
+</div></div>
+
+<!-- ══ REGISTER ══ -->
+<div id="page-register" class="page"><div class="wrap" style="max-width:520px;">
+  <p class="sl">Registro oficial</p><h2 class="st">Selecciona tu equipo</h2><div class="al"></div>
+  <div class="card mt4">
+    <div id="reg-form">
+      <div class="fg">
+        <label class="fl">¿Cuál es tu equipo?</label>
+        <select class="fsel" id="reg-num" onchange="onRegT()" style="font-size:16px;min-height:52px;">
+          <option value="">— Elige tu equipo —</option>
+          <option value="1">Equipo 1 · ATENEA 🦉</option>
+          <option value="2">Equipo 2 · APOLO ☀️</option>
+          <option value="3">Equipo 3 · ARES ⚡</option>
+          <option value="4">Equipo 4 · HEMERA ✦</option>
+          <option value="5">Equipo 5 · HADES ⚖️</option>
+          <option value="6">Equipo 6 · HESTIA 🔥</option>
+        </select>
+      </div>
+      <div id="reg-badge" style="display:none;" class="mb3">
+        <div id="reg-badge-inner" style="padding:14px;border-radius:var(--rs);font-size:1.1rem;font-weight:700;text-align:center;background:var(--ind-xs);border:2px solid var(--ind);color:var(--ind-d);"></div>
+      </div>
+      <div class="alert a-ind">Al registrarse el equipo acepta: <em>"El logro de uno es el logro de todos."</em></div>
+      <button class="btn btn-p btn-lg btn-block mt4" onclick="doReg()">Confirmar y acceder →</button>
+    </div>
+    <div id="reg-done" style="display:none;text-align:center;padding:10px 0;">
+      <div style="font-size:48px;margin-bottom:12px;">✅</div>
+      <h3 style="font-size:1.4rem;margin-bottom:6px;">¡Equipo registrado!</h3>
+      <p style="color:var(--mut);font-size:14px;margin-bottom:18px;" id="reg-summary">—</p>
+      <div class="flex fw jcc gap2">
+        <button class="btn btn-p btn-lg" onclick="gp('games')">Ir a los retos →</button>
+        <button class="btn btn-ghost" onclick="cambiarEquipo()">🔄 Cambiar equipo</button>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══ GAMES ══ -->
+<div id="page-games" class="page"><div class="wrap">
+  <p class="sl">Arena competitiva</p><h2 class="st">Los tres retos</h2><div class="al"></div>
+  <div id="team-indicator" class="team-sw" style="display:none;">
+    <span style="font-size:18px;" id="ti-icon">🦉</span>
+    <div style="flex:1;">
+      <div class="team-sw-lbl" id="ti-name">Equipo activo</div>
+      <div style="font-size:11px;color:var(--mut);">Puntaje acumulado: <strong id="ti-pts">0</strong> pts</div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="gp('register')">Cambiar equipo</button>
+  </div>
+  <div class="gtabs">
+    <button class="gtab active" id="tab-g1" onclick="sw(1)">Reto 1 · El Diagnóstico</button>
+    <button class="gtab" id="tab-g2" onclick="sw(2)">Reto 2 · La Crisis</button>
+    <button class="gtab" id="tab-g3" onclick="sw(3)">Reto 3 · Gran Final</button>
+  </div>
+
+  <!-- RETO 1 -->
+  <div id="game-1"><div class="aw">
+    <div class="ah" style="background:linear-gradient(135deg,var(--ind-d),var(--ind));">
+      <div class="ah-n">I</div>
+      <div style="flex:1;min-width:0;">
+        <div class="ah-title">El Diagnóstico</div>
+        <div class="ah-sub">5 MCQ · 3 V/F · 4 Emparejamientos · 1 Caso integrador · Pasos 1–3</div>
+      </div>
+      <div class="ah-timer"><div class="tmr" id="tmr-1">40:00</div><div class="pts-pill" id="sp1">0 pts</div></div>
+    </div>
+    <div class="ab">
+      <div id="g1-start">
+        <div class="alert a-ind mb3"><strong>📋 Reto 1 — 40 minutos:</strong> Cubre Pasos 1–3. Incluye 5 preguntas MCQ, 3 Verdadero/Falso, 4 emparejamientos y 1 caso integrador.</div>
+        <button class="btn btn-p btn-lg" onclick="startG1()">Iniciar Reto 1 →</button>
+      </div>
+      <div id="g1-play" style="display:none;"></div>
+      <div id="g1-done" style="display:none;text-align:center;padding:24px 0;">
+        <div style="font-size:48px;margin-bottom:10px;">🏛️</div>
+        <h3 style="font-size:1.5rem;margin-bottom:5px;">Reto 1 completado</h3>
+        <div class="score-pop" style="font-size:2.4rem;font-weight:700;color:var(--ind);" id="g1-final">—</div>
+        <button class="btn btn-p mt4" onclick="sw(2)">Ir al Reto 2 →</button>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- RETO 2 -->
+  <div id="game-2" style="display:none;"><div class="aw">
+    <div class="ah" style="background:linear-gradient(135deg,#065F46,var(--grn));">
+      <div class="ah-n">II</div>
+      <div style="flex:1;min-width:0;">
+        <div class="ah-title">La Sala de Crisis</div>
+        <div class="ah-sub">Ordenamiento 8 pasos · 3 Escenarios · Venn · 4 MCQ avanzado · Pasos 4–6</div>
+      </div>
+      <div class="ah-timer"><div class="tmr" id="tmr-2">40:00</div><div class="pts-pill" id="sp2">0 pts</div></div>
+    </div>
+    <div class="ab">
+      <div id="g2-start">
+        <div class="alert a-grn mb3"><strong>⚡ Reto 2 — 40 minutos:</strong> Ordenamiento de los 8 pasos, 3 escenarios reales, Venn interactivo y 4 preguntas de análisis avanzado.</div>
+        <button class="btn btn-g btn-lg" onclick="startG2()">Iniciar Reto 2 →</button>
+      </div>
+      <div id="g2-play" style="display:none;"></div>
+      <div id="g2-done" style="display:none;text-align:center;padding:24px 0;">
+        <div style="font-size:48px;margin-bottom:10px;">⚡</div>
+        <h3 style="font-size:1.5rem;margin-bottom:5px;">Reto 2 completado</h3>
+        <div class="score-pop" style="font-size:2.4rem;font-weight:700;color:var(--grn);" id="g2-final">—</div>
+        <button class="btn btn-g mt4" onclick="sw(3)">Ir al Reto 3 →</button>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- RETO 3 -->
+  <div id="game-3" style="display:none;"><div class="aw">
+    <div class="ah" style="background:linear-gradient(135deg,#92400E,var(--ora));">
+      <div class="ah-n">III</div>
+      <div style="flex:1;min-width:0;">
+        <div class="ah-title">El Gran Reto Final</div>
+        <div class="ah-sub">Crucigrama · 5 V/F Avanzado · 3 MCQ Profundización · Caso integrador final</div>
+      </div>
+      <div class="ah-timer"><div class="tmr" id="tmr-3">40:00</div><div class="pts-pill" id="sp3">0 pts</div></div>
+    </div>
+    <div class="ab">
+      <div id="g3-start">
+        <div class="alert a-ora mb3"><strong>🏆 Reto Final — 40 minutos:</strong> Crucigrama de 6 palabras clave, 5 V/F avanzado, 3 preguntas de reflexión y 1 caso integrador del ciclo completo.</div>
+        <button class="btn btn-o btn-lg" onclick="startG3()">Iniciar Reto Final →</button>
+      </div>
+      <div id="g3-play" style="display:none;"></div>
+      <div id="g3-done" style="display:none;text-align:center;padding:24px 0;">
+        <div style="font-size:56px;margin-bottom:10px;">🏆</div>
+        <h3 style="font-size:1.5rem;margin-bottom:5px;">¡Experiencia completa!</h3>
+        <p style="color:var(--mut);font-size:13px;">Puntaje total del equipo:</p>
+        <div class="score-pop" style="font-size:2.8rem;font-weight:700;color:var(--ora);" id="g3-final">—</div>
+        <div class="alert a-scr mt3">📸 Toma un screenshot ahora como respaldo verificable.</div>
+        <div class="flex jcc gap2 mt4 fw">
+          <button class="btn btn-p btn-lg" onclick="gp('leaderboard')">Ver tabla de posiciones →</button>
+          <button class="btn btn-ghost" onclick="cambiarEquipo()">🔄 Siguiente equipo</button>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div></div>
+
+<!-- ══ LEADERBOARD ══ -->
+<div id="page-leaderboard" class="page"><div class="wrap">
+  <div class="flex aic jcb fw gap2 mb2">
+    <div><p class="sl">Tabla de posiciones</p><h2 class="st" style="margin:0;">Ranking en tiempo real</h2></div>
+    <div class="flex aic gap2 fw"><span class="live-b">En vivo</span><button class="btn btn-ghost btn-sm" onclick="syncLB()">⟳ Actualizar</button></div>
+  </div>
+  <p style="font-size:11px;color:var(--mut);" id="lb-upd" class="mb4">—</p>
+  <div class="lb-hero">
+    <div class="lb-pod" id="lb-pod"></div>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <strong style="font-size:13px;display:block;margin-bottom:12px;">Tabla detallada</strong>
+        <div class="lb-tw"><table class="lb-t">
+          <thead><tr><th>#</th><th>Equipo</th><th>R1</th><th>R2</th><th>R3</th><th style="text-align:right;">Total</th></tr></thead>
+          <tbody id="lb-body"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <div>
+      <div class="card mb3">
+        <p style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;">Sistema de puntaje</p>
+        <div style="font-size:13px;">
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdr);"><span>MCQ correcta</span><strong class="ss">100</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdr);"><span>Bono velocidad &lt;60s</span><strong class="ss">+50</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdr);"><span>V/F correcta</span><strong class="ss">75</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdr);"><span>Emparejamiento (c/u)</span><strong class="ss">50</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdr);"><span>Paso orden correcto</span><strong class="ss">25</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdr);"><span>Venn correcto (c/u)</span><strong class="ss">19</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdr);"><span>Escenario/Caso real</span><strong class="ss">150</strong></div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;"><span>Crucigrama (c/palabra)</span><strong class="ss">50</strong></div>
+        </div>
+      </div>
+      <div id="winner-block" style="display:none;">
+        <div class="wcrd">
+          <span style="font-size:56px;display:block;margin-bottom:12px;">👑</span>
+          <div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#818CF8;margin-bottom:8px;">Campeón de la jornada</div>
+          <div class="wname" id="w-name">—</div>
+          <div style="color:rgba(255,255,255,.6);font-size:15px;margin-bottom:16px;" id="w-pts">—</div>
+          <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--rm);padding:14px;">
+            <p style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#818CF8;margin-bottom:5px;">Beneficio académico</p>
+            <p style="color:white;font-size:14px;">Exonerado Semana 4 · Nota <strong style="color:#FCD34D;font-size:1.2em;">5.0</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex jcc fw gap2 mt5">
+    <button class="btn btn-p" onclick="proclaim()">Proclamar ganador 👑</button>
+    <button class="btn btn-ghost" onclick="cambiarEquipo()">🔄 Siguiente equipo</button>
+  </div>
+</div></div>
+
+<!-- ══ ECOSYSTEM ══ -->
+<div id="page-ecosystem" class="page">
+<div style="background:var(--ink2);padding:clamp(36px,6vw,60px) 18px;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p class="sl" style="color:#818CF8;">Continuidad</p>
+    <h2 class="st" style="color:white;">El aprendizaje no termina en el aula.</h2>
+    <div class="al"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,195px),1fr));gap:12px;">
+      <a href="https://nestorpizarr0.blogspot.com" target="_blank" class="eco-card"><div style="font-size:10px;color:#818CF8;letter-spacing:.1em;text-transform:uppercase;">Blog académico</div><div style="font-size:13px;font-weight:600;">nestorpizarr0.blogspot.com</div></a>
+      <a href="https://www.youtube.com/channel/UCDgZz9pP0VgHAQYoK3E3N_w" target="_blank" class="eco-card"><div style="font-size:10px;color:#818CF8;letter-spacing:.1em;text-transform:uppercase;">YouTube</div><div style="font-size:13px;font-weight:600;">Canal académico</div></a>
+      <a href="https://www.instagram.com/nestorpizarro" target="_blank" class="eco-card"><div style="font-size:10px;color:#818CF8;letter-spacing:.1em;text-transform:uppercase;">Instagram</div><div style="font-size:13px;font-weight:600;">@nestorpizarro</div></a>
+      <a href="https://www.tiktok.com/@nestorpizarr0" target="_blank" class="eco-card"><div style="font-size:10px;color:#818CF8;letter-spacing:.1em;text-transform:uppercase;">TikTok</div><div style="font-size:13px;font-weight:600;">@nestorpizarr0</div></a>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══ ADMIN ══ -->
+<div id="page-admin" class="page"><div class="wrap" style="max-width:600px;">
+  <p class="sl">Panel docente</p><h2 class="st">Gestión de sesión</h2><div class="al"></div>
+  <div id="adm-lock">
+    <div class="acrd">
+      <div class="at">🔒 Acceso restringido</div>
+      <div class="as">Solo el docente.</div>
+      <div class="fg"><label class="fl" style="color:rgba(255,255,255,.55);">Clave de acceso</label>
+        <div class="pw"><input type="password" class="fi" id="a-pass" placeholder="Ingrese su clave..." onkeydown="if(event.key==='Enter')chkA()"><button class="pe" onclick="tv('a-pass','a-eye')"><span id="a-eye">👁</span></button></div>
+      </div>
+      <div id="a-err" style="display:none;" class="alert a-red mt2">Clave incorrecta.</div>
+      <button class="btn btn-p mt3" onclick="chkA()">Acceder</button>
+    </div>
+  </div>
+  <div id="adm-panel" style="display:none;">
+    <div class="acrd">
+      <div class="at">⚙️ Panel exclusivo · Prof. Néstor Pizarro</div>
+      <div class="as">Gestión completa de la sesión.</div>
+      <div class="abl">
+        <div class="ablt">📊 Estado del tablero</div>
+        <div id="a-status" style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:12px;">Cargando...</div>
+        <div class="flex gap2">
+          <button class="btn btn-ghost btn-sm" onclick="aRef()">⟳ Actualizar</button>
+          <button class="btn btn-sm" style="background:rgba(79,70,229,.3);color:#818CF8;border:none;" onclick="aExpCSV()">⬇ Exportar CSV</button>
+        </div>
+      </div>
+      <div class="abl"><div class="ablt">🗑️ Reiniciar puntajes</div><div class="abls">Pone en cero todos los puntajes.</div><button class="btn btn-red btn-sm" onclick="aRstPts()">Reiniciar puntajes</button></div>
+      <div class="abl"><div class="ablt">🔄 Reinicio completo</div><div class="abls">Reinicia puntajes, registro y estado.</div><button class="btn btn-red btn-sm" onclick="aFull()">Reinicio completo</button></div>
+      <div class="abl">
+        <div class="ablt">🔑 Cambiar clave</div>
+        <div class="fg mb2"><label class="fl" style="color:rgba(255,255,255,.5);">Clave actual</label><div class="pw"><input type="password" class="fi" id="a-old" placeholder="Clave actual..."><button class="pe" onclick="tv('a-old','ae1')"><span id="ae1">👁</span></button></div></div>
+        <div class="fg mb2"><label class="fl" style="color:rgba(255,255,255,.5);">Nueva clave (mín. 6)</label><div class="pw"><input type="password" class="fi" id="a-new" placeholder="Nueva clave..."><button class="pe" onclick="tv('a-new','ae2')"><span id="ae2">👁</span></button></div></div>
+        <div class="fg"><label class="fl" style="color:rgba(255,255,255,.5);">Confirmar</label><div class="pw"><input type="password" class="fi" id="a-cf" placeholder="Repetir..."><button class="pe" onclick="tv('a-cf','ae3')"><span id="ae3">👁</span></button></div></div>
+        <button class="btn btn-p btn-sm mt3" onclick="aChgPass()">Guardar clave</button>
+        <div id="a-pmsg" style="display:none;margin-top:8px;font-size:12px;padding:8px;border-radius:var(--rs);"></div>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-sm mt3" onclick="aOut()" style="color:rgba(255,255,255,.35);border-color:rgba(255,255,255,.15);background:transparent;">Cerrar sesión</button>
+  </div>
+</div></div>
+
+<footer><div class="fi2">
+  <div class="fg2">
+    <div><div class="fbrand">Decisión Olímpica</div><p class="fdesc">Plataforma educativa gamificada — Prof. Néstor Pizarro · Procesos Administrativos I.</p></div>
+    <div><div class="fch4">Navegación</div><ul class="flinks"><li><a href="#" onclick="gp('content')">Marco conceptual</a></li><li><a href="#" onclick="gp('teams')">Equipos</a></li><li><a href="#" onclick="gp('games')">Los retos</a></li><li><a href="#" onclick="gp('leaderboard')">Ranking</a></li></ul></div>
+    <div><div class="fch4">Ecosistema</div><ul class="flinks"><li><a href="https://nestorpizarr0.blogspot.com" target="_blank">Blog</a></li><li><a href="https://www.instagram.com/nestorpizarro" target="_blank">Instagram</a></li><li><a href="https://www.youtube.com/channel/UCDgZz9pP0VgHAQYoK3E3N_w" target="_blank">YouTube</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 · Prof. Néstor Pizarro</span><span>"Quien decide con criterio, domina el resultado."</span></div>
+</div></footer>
+
+<script>
+// ══════════════════════════════════════
+// CONFIG & REMOTE DB
+// ══════════════════════════════════════
+const BIN_ID='684169f28a456b796693b05d';
+const BURL=`https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const MK='$2a$10$2qlBoA2MOIAZMFJCRmfvQ.eCw2fh63P.jXHy7a.BkU1tAJSLixnVy';
+const RK='$2a$10$kGHpW6W6Q8c2GvaCY7pPpuC5f0ARr0XLaMd2i7M2llr.IpPAWwc0.';
+
+const TM={
+  '1':{n:'ATENEA',d:'d1',i:'🦉',c:'#6B48FF'},
+  '2':{n:'APOLO', d:'d2',i:'☀️',c:'#F59E0B'},
+  '3':{n:'ARES',  d:'d3',i:'⚡',c:'#EF4444'},
+  '4':{n:'HEMERA',d:'d4',i:'✦', c:'#0EA5E9'},
+  '5':{n:'HADES', d:'d5',i:'⚖️',c:'#475569'},
+  '6':{n:'HESTIA',d:'d6',i:'🔥',c:'#10B981'}
+};
+
+function sh(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return String(h);}
+const DH=sh('pizarro2026');
+function gH(){try{return localStorage.getItem('do_ph')||DH;}catch(e){return DH;}}
+function sH(h){try{localStorage.setItem('do_ph',h);}catch(e){}}
+
+// ══════════════════════════════════════
+// LEADERBOARD
+// ══════════════════════════════════════
+function iLB(){const d={};Object.values(TM).forEach(t=>{d[t.n]={g1:0,g2:0,g3:0};});return d;}
+let lb=iLB(),pollT=null;
+
+async function fLB(){
+  try{
+    const r=await fetch(BURL+'/latest',{headers:{'X-Access-Key':RK,'Cache-Control':'no-cache'}});
+    if(!r.ok)return false;
+    const j=await r.json();
+    if(j.record){
+      Object.values(TM).forEach(t=>{
+        if(j.record[t.n])lb[t.n]={g1:j.record[t.n].g1||0,g2:j.record[t.n].g2||0,g3:j.record[t.n].g3||0};
+      });
+    }
+    return true;
+  }catch(e){return false;}
+}
+async function pLB(){
+  try{await fetch(BURL,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':MK},body:JSON.stringify(lb)});}catch(e){}
+}
+function gRows(){
+  return Object.entries(lb).map(([n,d])=>{
+    const t=Object.values(TM).find(x=>x.n===n);
+    return{n,d:t?t.d:'d1',i:t?t.i:'',c:t?t.c:'#888',g1:d.g1||0,g2:d.g2||0,g3:d.g3||0,tot:(d.g1||0)+(d.g2||0)+(d.g3||0)};
+  }).sort((a,b)=>b.tot-a.tot||b.g3-a.g3);
+}
+async function syncLB(){
+  await fLB();renderLB();
+  const el=document.getElementById('lb-upd');
+  if(el)el.textContent='Actualizado: '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+function stPoll(){if(pollT)clearInterval(pollT);pollT=setInterval(syncLB,8000);}
+function stpPoll(){if(pollT){clearInterval(pollT);pollT=null;}}
+
+async function push(){
+  if(!ST.tm.n)return;
+  // Merge: tomar el mayor entre el puntaje guardado y el nuevo (para no sobreescribir si otro equipo jugó antes)
+  await fLB();
+  const cur=lb[ST.tm.n]||{g1:0,g2:0,g3:0};
+  lb[ST.tm.n]={
+    g1:Math.max(cur.g1,ST.s.g1),
+    g2:Math.max(cur.g2,ST.s.g2),
+    g3:Math.max(cur.g3,ST.s.g3)
+  };
+  await pLB();renderLB();updateTeamIndicator();
+}
+
+const BC=['#6B48FF','#F59E0B','#EF4444','#0EA5E9','#475569','#10B981'];
+function renderLB(){const rows=gRows();rPod(rows);rTbl(rows);rMini(rows);}
+
+function rPod(rows){
+  const el=document.getElementById('lb-pod');if(!el)return;
+  const mx=Math.max(...rows.map(r=>r.tot),1),MH=100;
+  const med=['👑','🥈','🥉','4°','5°','6°'];
+  el.innerHTML=rows.map((r,i)=>{
+    const h=Math.max(14,Math.round(MH*r.tot/mx)),me=ST.tm.n===r.n;
+    return`<div class="lpc${me?' me':''}"><div class="lpc-icon">${r.i}</div><div class="lpc-name">${r.n}</div><div class="lpc-pts">${r.tot} pts</div><div class="lpc-bar" style="background:${BC[i]||'#888'};min-height:${h}px;">${i<3?med[i]:''}</div><div class="lpc-rank">#${i+1}</div></div>`;
+  }).join('');
+}
+function rTbl(rows){
+  const b=document.getElementById('lb-body');if(!b)return;
+  const mx=Math.max(...rows.map(r=>r.tot),1);
+  b.innerHTML=rows.map((r,i)=>{
+    const me=ST.tm.n===r.n,p=Math.round(100*r.tot/mx);
+    const rank=i===0?'🥇':(i===1?'🥈':(i===2?'🥉':i+1));
+    return`<tr class="${i===0?'top1':''} ${me?'me':''}"><td><strong>${rank}</strong></td><td><span class="dot ${r.d}"></span><strong>${r.n}</strong>${me?' <span style="font-size:10px;color:var(--ind);">(tú)</span>':''}</td><td>${r.g1||'—'}</td><td>${r.g2||'—'}</td><td>${r.g3||'—'}</td><td style="text-align:right;min-width:90px;"><strong>${r.tot}</strong><div style="background:var(--sur);border-radius:3px;height:5px;overflow:hidden;margin-top:3px;"><div style="width:${p}%;height:100%;background:linear-gradient(90deg,var(--ind),var(--pur));border-radius:3px;"></div></div></td></tr>`;
+  }).join('');
+}
+function rMini(rows){
+  const el=document.getElementById('intro-mini');if(!el)return;
+  if(rows.every(r=>r.tot===0)){el.innerHTML='<p style="color:var(--mut);font-size:13px;">La competencia aún no ha comenzado.</p>';return;}
+  el.innerHTML=rows.slice(0,3).map((r,i)=>{
+    const m=['🥇','🥈','🥉'];
+    return`<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bdr);"><span>${m[i]} <strong>${r.i} ${r.n}</strong></span><strong style="color:var(--ind);">${r.tot} pts</strong></div>`;
+  }).join('')+`<button class="btn btn-out btn-sm mt3 btn-block" onclick="gp('leaderboard')">Ver ranking completo →</button>`;
+}
+function proclaim(){
+  const r=gRows()[0];if(!r||r.tot===0){alert('Aún no hay puntajes registrados.');return;}
+  document.getElementById('w-name').textContent=r.i+' '+r.n;
+  document.getElementById('w-pts').textContent=r.tot+' puntos';
+  document.getElementById('winner-block').style.display='block';
+  document.getElementById('winner-block').scrollIntoView({behavior:'smooth'});
+  launchConfetti();
+}
+function launchConfetti(){
+  const colors=['#4F46E5','#F59E0B','#10B981','#EF4444','#8B5CF6','#FCD34D'];
+  for(let i=0;i<50;i++){
+    const el=document.createElement('div');el.className='cf';
+    el.style.cssText=`left:${Math.random()*100}vw;top:0;background:${colors[i%colors.length]};animation:cffall ${1.5+Math.random()}s ${Math.random()*1.5}s linear forwards;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),3200);
+  }
+}
+
+// ══════════════════════════════════════
+// STATE — soporte multiequipo
+// ══════════════════════════════════════
+let ST={tm:{n:'',k:''},s:{g1:0,g2:0,g3:0},T:{1:null,2:null,3:null},tL:{1:2400,2:2400,3:2400},dn:{1:false,2:false,3:false},lastT:0};
+
+// Resetea el estado de juego para un nuevo equipo (sin borrar lb)
+function resetForNewTeam(){
+  [1,2,3].forEach(n=>{if(ST.T[n])clearInterval(ST.T[n]);ST.T[n]=null;ST.tL[n]=2400;ST.dn[n]=false;});
+  ST.s={g1:0,g2:0,g3:0};
+  g1S={step:0,mcq:0,tfI:0};g1mDone=[];
+  g2S={step:0,mcq:0};g2ord=[];g2vSel={};
+  g3S={step:0};g3tfI=0;g3mcqI=0;
+  CW_STRUCT.forEach(w=>w.solved=false);
+  initCW();
+  // Reset UI timers
+  [1,2,3].forEach(n=>{
+    const t=document.getElementById('tmr-'+n);if(t){t.textContent='40:00';t.classList.remove('urgent');}
+    const sp=document.getElementById('sp'+n);if(sp)sp.textContent='0 pts';
+    const tb=document.getElementById('tab-g'+n);if(tb){tb.classList.remove('done');if(n===1)tb.classList.add('active');}
+  });
+  ['g1','g2','g3'].forEach(g=>{
+    const s=document.getElementById(g+'-start'),pl=document.getElementById(g+'-play'),dn=document.getElementById(g+'-done');
+    if(s)s.style.display='block';if(pl){pl.style.display='none';pl.innerHTML='';}if(dn)dn.style.display='none';
+  });
+  sw(1);
+}
+
+function cambiarEquipo(){
+  resetForNewTeam();
+  ST.tm={n:'',k:''};
+  document.getElementById('reg-form').style.display='block';
+  document.getElementById('reg-done').style.display='none';
+  document.getElementById('reg-num').value='';
+  document.getElementById('reg-badge').style.display='none';
+  gp('register');
+}
+
+function updateTeamIndicator(){
+  const ind=document.getElementById('team-indicator');
+  if(!ind)return;
+  if(!ST.tm.n){ind.style.display='none';return;}
+  const k=Object.keys(TM).find(k=>TM[k].n===ST.tm.n)||'1';
+  ind.style.display='flex';
+  document.getElementById('ti-icon').textContent=TM[k].i;
+  document.getElementById('ti-name').textContent='Equipo '+k+' · '+TM[k].n;
+  document.getElementById('ti-pts').textContent=ST.s.g1+ST.s.g2+ST.s.g3;
+}
+
+const PGS=['intro','content','teams','register','games','leaderboard','ecosystem','admin'];
+function gp(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nb').forEach((b,i)=>b.classList.toggle('active',PGS[i]===p));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='leaderboard'){syncLB();stPoll();}else stpPoll();
+  if(p==='intro')syncLB();
+  if(p==='admin')aRef();
+  if(p==='games')updateTeamIndicator();
+}
+function sw(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('game-'+i).style.display=i===n?'block':'none';
+    document.getElementById('tab-g'+i).classList.toggle('active',i===n);
+  });
+}
+function onRegT(){
+  const n=document.getElementById('reg-num').value,b=document.getElementById('reg-badge'),bi=document.getElementById('reg-badge-inner');
+  if(n&&TM[n]){bi.textContent=TM[n].i+' '+TM[n].n;b.style.display='block';}else b.style.display='none';
+}
+function doReg(){
+  const n=document.getElementById('reg-num').value;
+  if(!n){alert('Selecciona tu equipo.');return;}
+  // Si hay un equipo activo diferente, guardar sus puntajes antes de cambiar
+  if(ST.tm.n&&ST.tm.n!==TM[n].n)push();
+  resetForNewTeam();
+  ST.tm={n:TM[n].n,k:n};
+  // Cargar puntajes previos del equipo si ya jugó
+  fLB().then(()=>{
+    const prev=lb[ST.tm.n];if(prev){ST.s.g1=prev.g1||0;ST.s.g2=prev.g2||0;ST.s.g3=prev.g3||0;}
+    updateTeamIndicator();
+  });
+  document.getElementById('reg-form').style.display='none';
+  document.getElementById('reg-done').style.display='block';
+  document.getElementById('reg-summary').textContent='Equipo '+n+' · '+TM[n].n+' '+TM[n].i;
+}
+
+function stT(n){
+  if(ST.T[n])return;
+  ST.T[n]=setInterval(()=>{
+    ST.tL[n]--;
+    const m=Math.floor(ST.tL[n]/60),s2=ST.tL[n]%60;
+    const el=document.getElementById('tmr-'+n);
+    if(el){el.textContent=String(m).padStart(2,'0')+':'+String(s2).padStart(2,'0');el.classList.toggle('urgent',ST.tL[n]<=180);}
+    if(ST.tL[n]<=0){clearInterval(ST.T[n]);ST.T[n]=null;if(n===1&&!ST.dn[1])eG1();if(n===2&&!ST.dn[2])eG2();if(n===3&&!ST.dn[3])eG3();}
+  },1000);
+}
+function addP(n,p){
+  if(p<=0)return;
+  ST.s['g'+n]+=p;
+  const el=document.getElementById('sp'+n);if(el)el.textContent=ST.s['g'+n]+' pts';
+  updateTeamIndicator();
+  push();
+}
+
+// ══════════════════════════════════════
+// HELPERS UI
+// ══════════════════════════════════════
+function mkMCQ(q,idPfx,cbk,prog){
+  return`${prog||''}<div class="qctx" style="border-left-color:${q.col||'var(--ind)'};background:${q.bg||'var(--ind-xs)'};"><span class="qctx-icon">${q.icon}</span><div class="qctx-tag" style="color:${q.col||'var(--ind)'};">${q.tag}</div><div class="qctx-title" style="color:${q.tcol||'var(--ind-d)'};">${q.title}</div><div class="qctx-body">${q.ctx}</div><div class="qctx-visual">${q.vis}</div></div><div class="q-text">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" onclick="${cbk}(${i})" id="${idPfx}${i}"><div class="opt-ltr">${'ABCD'[i]}</div><div class="opt-txt">${o}</div></button>`).join('')}</div><div class="fb" id="fb-${idPfx}"></div><div style="display:none;margin-top:14px;" id="nxt-${idPfx}"><button class="btn btn-p" id="btn-nxt-${idPfx}">Siguiente →</button></div>`;
+}
+function selOpt(idPfx,i,correct,ok,feedback,nxtCb){
+  document.querySelectorAll(`[id^=${idPfx}]`).forEach(e=>{if(e.classList.contains('opt')){e.disabled=true;e.onclick=null;}});
+  document.getElementById(idPfx+i).classList.add(ok?'correct':'wrong');
+  if(!ok)document.getElementById(idPfx+correct).classList.add('correct');
+  const fb=document.getElementById('fb-'+idPfx);if(fb){fb.className='fb show '+(ok?'fb-ok':'fb-err');fb.innerHTML=feedback;}
+  const nb=document.getElementById('btn-nxt-'+idPfx);if(nb)nb.onclick=nxtCb;
+  document.getElementById('nxt-'+idPfx).style.display='block';
+}
+function mkTF(q,idPfx,cbk,prog){
+  return`${prog||''}<div class="qctx" style="border-left-color:var(--pur);background:var(--pur-xs);"><span class="qctx-icon">${q.icon}</span><div class="qctx-tag" style="color:var(--pur);">Verdadero o Falso</div><div class="qctx-body">${q.ctx}</div></div><div class="q-text"><strong>Afirmación:</strong> ${q.q}</div><div class="tf-wrap"><button class="tf-btn tf-t" id="${idPfx}T" onclick="${cbk}(true)">✅<span class="tf-sub">Verdadero</span></button><button class="tf-btn tf-f" id="${idPfx}F" onclick="${cbk}(false)">❌<span class="tf-sub">Falso</span></button></div><div class="fb" id="fb-${idPfx}"></div><div style="display:none;margin-top:12px;" id="nxt-${idPfx}"><button class="btn btn-p" id="btn-nxt-${idPfx}">Siguiente →</button></div>`;
+}
+function selTFr(idPfx,v,ok,feedback,nxtCb){
+  document.getElementById(idPfx+'T').disabled=true;document.getElementById(idPfx+'F').disabled=true;
+  document.getElementById(idPfx+'T').onclick=null;document.getElementById(idPfx+'F').onclick=null;
+  (v?document.getElementById(idPfx+'T'):document.getElementById(idPfx+'F')).classList.add(ok?'correct':'wrong');
+  const fb=document.getElementById('fb-'+idPfx);if(fb){fb.className='fb show '+(ok?'fb-ok':'fb-err');fb.innerHTML=feedback;}
+  const nb=document.getElementById('btn-nxt-'+idPfx);if(nb)nb.onclick=nxtCb;
+  document.getElementById('nxt-'+idPfx).style.display='block';
+}
+function progBar(done,total,label){return`<div class="prog"><div class="prog-bar"><div class="prog-fill" style="width:${Math.round(100*done/total)}%"></div></div><div class="prog-txt">${label}</div></div>`;}
+
+// ══════════════════════════════════════
+// RETO 1 DATA
+// ══════════════════════════════════════
+const G1MCQ=[
+  {icon:'🏢',tag:'Paso 1 — Identificación',title:'El diagnóstico real',col:'var(--ind)',bg:'var(--ind-xs)',tcol:'var(--ind-d)',
+   ctx:'Identificar el problema significa detectar la <strong>brecha entre el estado actual y el deseado</strong>. Se necesita autoridad, recursos e información.',
+   vis:`<div class="mm"><div class="mm-c">Paso 1: Identificar el Problema</div><div class="mm-b"><div class="mm-item">Estado actual ≠ Estado deseado</div><div class="mm-item">No confundir síntoma con causa</div><div class="mm-item">Requiere autoridad + recursos</div></div></div>`,
+   q:'Una empresa detecta caída de ventas del 30% y el gerente contrata 10 vendedores inmediatamente. ¿Qué error fundamental cometió?',
+   opts:['Desarrollar alternativas sin análisis','Actuar sobre el síntoma sin identificar la causa raíz','Omitir la selección de criterios','No comunicar la decisión'],c:1,
+   ok:'✓ La caída en ventas es un síntoma. La causa real podría ser producto desactualizado o cambio de mercado.',err:'La falla es en el Paso 1: tratar el síntoma sin diagnosticar la causa raíz.',ins:'Un problema mal identificado invalida todas las etapas siguientes.'},
+  {icon:'📋',tag:'Paso 2 — Criterios',title:'¿Qué define una buena alternativa?',col:'var(--pur)',bg:'var(--pur-xs)',tcol:'#4C1D95',
+   ctx:'Los <strong>criterios de decisión</strong> deben establecerse <em>antes</em> de ver las opciones para evitar sesgo de confirmación.',
+   vis:`<div class="mm"><div class="mm-c">Paso 2: Determinar Criterios</div><div class="mm-b"><div class="mm-item">¿Qué factores importan?</div><div class="mm-item">Definir ANTES de ver opciones</div><div class="mm-item">Base del análisis posterior</div></div></div>`,
+   q:'El equipo define 5 criterios pero al analizar solo usa costo y calidad. ¿Qué problema tiene?',
+   opts:['Listaron más criterios de los necesarios','Ignoraron criterios que ellos mismos definieron como relevantes','La sostenibilidad no puede ser criterio','Faltó consultar más personas'],c:1,
+   ok:'✓ Señalar criterios y luego ignorarlos introduce sesgo de confirmación.',err:'Si se definieron 5 criterios en el Paso 2, deben usarse todos en el Paso 5.',ins:'Criterios ignorados = decisión sesgada.'},
+  {icon:'⚖️',tag:'Paso 3 — Ponderación',title:'No todos los factores pesan igual',col:'var(--sky)',bg:'var(--sky-xs)',tcol:'#0369A1',
+   ctx:'La <strong>ponderación</strong> asigna un peso relativo a cada criterio comparado con un criterio preferente (valor = 10).',
+   vis:`<div class="mm"><div class="mm-c">Paso 3: Ponderación</div><div class="mm-b"><div class="mm-item">Criterio preferente = 10</div><div class="mm-item">Los demás: comparados con el referente</div><div class="mm-item">¿Cuánto importa cada factor?</div></div></div>`,
+   q:'El comité decide que "experiencia" vale el doble que todos los demás al seleccionar candidatos. ¿A qué paso corresponde?',
+   opts:['Paso 2: Determinación de criterios','Paso 4: Desarrollo de alternativas','Paso 3: Ponderación de criterios','Paso 6: Selección de alternativa'],c:2,
+   ok:'✓ Asignar pesos relativos a criterios ya definidos es el Paso 3.',err:'Paso 2 = definir cuáles criterios. Paso 3 = asignarles peso relativo.',ins:'Paso 2: ¿qué importa? → Paso 3: ¿cuánto importa cada uno?'},
+  {icon:'🎯',tag:'Paso 1 — Condición',title:'¿Cuándo existe realmente un problema?',col:'var(--grn)',bg:'var(--grn-xs)',tcol:'#065F46',
+   ctx:'Para que exista un problema administrativo se necesitan tres condiciones simultáneas: <strong>brecha + autoridad + recursos</strong>.',
+   vis:`<div class="mm"><div class="mm-c">Condiciones del Problema</div><div class="mm-b"><div class="mm-item">Brecha detectada</div><div class="mm-item">Autoridad para actuar</div><div class="mm-item">Recursos disponibles</div></div></div>`,
+   q:'Una gerente detecta caída de productividad pero la empresa está en congelamiento de presupuesto y ella no puede invertir. ¿Existe un problema administrativo técnico?',
+   opts:['Sí, porque la brecha es evidente','No, porque sin autoridad ni recursos no puede actuar técnicamente','Sí, siempre que el administrador detecte una brecha','No, porque el problema no tiene más de 6 meses'],c:1,
+   ok:'✓ Sin autoridad + recursos disponibles no existe problema administrativo técnico.',err:'Los tres elementos son necesarios: brecha + autoridad + recursos.',ins:'Detectar sin poder actuar es una observación, no un problema administrativo.'},
+  {icon:'🔗',tag:'Pasos 2–3 — Diferencia clave',title:'Criterios vs Ponderación',col:'var(--ora)',bg:'var(--ora-xs)',tcol:'#92400E',
+   ctx:'<strong>Paso 2</strong>: ¿qué factores importan? <strong>Paso 3</strong>: ¿cuánto importa cada factor? Son preguntas distintas en momentos distintos.',
+   vis:`<div class="mm"><div class="mm-c">Diferencia P2 vs P3</div><div class="mm-b"><div class="mm-item">P2: ¿QUÉ factores?</div><div class="mm-item">P3: ¿CUÁNTO vale cada uno?</div><div class="mm-item">Secuencia obligatoria</div></div></div>`,
+   q:'Un administrador ya sabe sus criterios y ahora asigna valores numéricos de 1 a 10 según importancia. ¿En qué paso se encuentra?',
+   opts:['Paso 2: Determinación de criterios','Paso 1: Identificación del problema','Paso 3: Ponderación de criterios','Paso 5: Análisis de alternativas'],c:2,
+   ok:'✓ Asignar valores numéricos para comparar la importancia relativa es el Paso 3.',err:'Si ya tiene los criterios y cuantifica su importancia relativa, está en el Paso 3.',ins:'La ponderación siempre viene después de la determinación.'}
+];
+
+const G1TF=[
+  {icon:'🔄',ctx:'<strong>Determinar criterios</strong> (P2) = listar cuáles factores importan. <strong>Ponderar criterios</strong> (P3) = asignar cuánto peso tiene cada uno. Son pasos distintos y secuenciales.',
+   q:'La ponderación (Paso 3) y la determinación de criterios (Paso 2) son el mismo paso del proceso.',a:false,
+   ok:'✓ Son pasos distintos. P2: ¿qué factores? → P3: ¿cuánto pesa cada uno?',err:'Son pasos distintos y secuenciales.'},
+  {icon:'🎯',ctx:'Para que exista un problema administrativo técnico se necesitan: <strong>autoridad + recursos + información</strong>. Sin cualquiera de estos, no hay problema técnico.',
+   q:'Un administrador puede iniciar formalmente el proceso aunque no tenga autoridad ni recursos para actuar sobre el problema.',a:false,
+   ok:'✓ Sin los tres elementos no hay problema administrativo técnico.',err:'Sin autoridad + recursos + información no existe problema técnico.'},
+  {icon:'💡',ctx:'Los criterios deben establecerse <strong>antes</strong> de ver las alternativas para evitar el sesgo de confirmación.',
+   q:'Es válido establecer los criterios de decisión después de analizar las alternativas para asegurarse de que sean realistas.',a:false,
+   ok:'✓ Los criterios deben establecerse antes de ver las alternativas. Si se hacen después, se introduce sesgo.',err:'Si los criterios se definen después de conocer las alternativas, se adaptan para justificar una preferencia previa.'}
+];
+
+const G1MATCH=[
+  {term:'Paso 1 — Identificación',defs:['Asignar peso relativo a cada criterio','Detectar brecha + tener autoridad, recursos e información','Elegir la alternativa más sólida según criterios'],c:1},
+  {term:'Paso 2 — Determinación',defs:['Señalar qué factores serán relevantes para la decisión','Generar todas las opciones factibles posibles','Comunicar y ejecutar la decisión tomada'],c:0},
+  {term:'Paso 3 — Ponderación',defs:['Comparar fortalezas y debilidades de alternativas','Asignar peso relativo a cada criterio de decisión','Verificar si el problema fue corregido'],c:1},
+  {term:'Paso 8 — Evaluación',defs:['Desarrollar nuevas alternativas de solución','Implementar y comprometer a los responsables','Verificar si el problema fue resuelto; reiniciar si persiste'],c:2}
+];
+
+const G1CASE={
+  icon:'🏥',tag:'Caso integrador — Hospital Regional',title:'Diagnóstico de un problema real',
+  ctx:`<p style="margin-bottom:10px;">El Hospital Regional El Progreso tiene tiempo de espera en urgencias de <strong>4.2 horas</strong>. El estándar nacional es <strong>1.5 horas</strong>. Causas: falta de personal (45%), triaje ineficiente (35%), equipos obsoletos (20%). La directora tiene autoridad, presupuesto y datos disponibles.</p>`,
+  q:'Aplicando el Paso 1, ¿cuál es el problema real a definir?',
+  opts:['El tiempo de espera es demasiado largo','La brecha entre 4.2h actual y 1.5h deseado, priorizando las causas de mayor peso','El personal no trabaja con suficiente rapidez','El hospital necesita más inversión en equipos'],c:1,
+  ok:'✓ El problema es la brecha 4.2h vs 1.5h, identificando causas raíz. La directora tiene los tres elementos necesarios.',err:'El Paso 1 requiere definir la brecha específica y las causas raíz, no solo el síntoma.',ins:'Un problema bien definido incluye la brecha medible y las causas identificadas.',pts:150
+};
+
+let g1S={step:0,mcq:0,tfI:0},g1mDone=[];
+
+function startG1(){
+  if(!ST.tm.n){alert('Primero registra tu equipo.');gp('register');return;}
+  g1S={step:0,mcq:0,tfI:0};g1mDone=[];stT(1);
+  document.getElementById('g1-start').style.display='none';
+  document.getElementById('g1-play').style.display='block';
+  rG1();
+}
+function rG1(){
+  const p=document.getElementById('g1-play');if(!p)return;
+  if(g1S.step===0){if(g1S.mcq>=G1MCQ.length){g1S.step=1;rG1();return;}rG1MCQ(p);}
+  else if(g1S.step===1){if(g1S.tfI>=G1TF.length){g1S.step=2;rG1();return;}rG1TF(p);}
+  else if(g1S.step===2)rG1Match(p);
+  else rG1Case(p);
+}
+function rG1MCQ(p){
+  const q=G1MCQ[g1S.mcq];ST.lastT=Date.now();
+  p.innerHTML=`<div class="stage-badge">🧩 Opción múltiple ${g1S.mcq+1}/${G1MCQ.length}</div>`+mkMCQ(q,'g1m'+g1S.mcq+'_','sG1M',progBar(g1S.mcq,G1MCQ.length+G1TF.length+G1MATCH.length+1,'Actividad '+(g1S.mcq+1)+' de '+(G1MCQ.length+G1TF.length+G1MATCH.length+1)));
+}
+function sG1M(i){
+  const q=G1MCQ[g1S.mcq],ok=i===q.c,b=ok&&(Date.now()-ST.lastT)<60000?50:0;
+  addP(1,ok?100+b:0);
+  selOpt('g1m'+g1S.mcq+'_',i,q.c,ok,`<strong>${ok?'✓ ¡Correcto!':'✗ Incorrecto'}</strong>${ok&&b?' <span style="background:#FCD34D;color:#92400E;padding:2px 7px;border-radius:10px;font-size:11px;">⚡ +50 bono</span>':''}<br>${ok?q.ok:q.err}<br><em style="font-size:12px;opacity:.8;">${q.ins}</em>`,()=>{g1S.mcq++;rG1();});
+}
+function rG1TF(p){
+  const q=G1TF[g1S.tfI];ST.lastT=Date.now();
+  const total=G1MCQ.length+G1TF.length+G1MATCH.length+1;
+  p.innerHTML=`<div class="stage-badge pur">✅ Verdadero/Falso ${g1S.tfI+1}/${G1TF.length}</div>`+mkTF(q,'g1tf'+g1S.tfI+'_','sG1TF',progBar(G1MCQ.length+g1S.tfI,total,'Actividad '+(G1MCQ.length+g1S.tfI+1)+' de '+total));
+}
+function sG1TF(v){
+  const q=G1TF[g1S.tfI],ok=(v===q.a);if(ok)addP(1,75);
+  selTFr('g1tf'+g1S.tfI+'_',v,ok,`<strong>${ok?'✓ ¡Correcto!':'✗ Incorrecto'}</strong><br>${ok?q.ok:q.err}`,()=>{g1S.tfI++;rG1();});
+}
+function rG1Match(p){
+  g1mDone=[];
+  const total=G1MCQ.length+G1TF.length+G1MATCH.length+1;
+  const pb=progBar(G1MCQ.length+G1TF.length,total,'Actividad '+(G1MCQ.length+G1TF.length+1)+' de '+total);
+  p.innerHTML=`<div class="stage-badge grn">🔗 Emparejamiento</div>${pb}<div class="alert a-pur mb3"><strong>Emparejamiento directo</strong> — Para cada concepto, haz clic en su definición correcta.</div>${G1MATCH.map((it,idx)=>`<div class="mrow" id="mrow${idx}"><div class="mrow-term" id="mt${idx}">${it.term}</div><div class="mrow-defs">${it.defs.map((d,di)=>`<button class="mdef-btn" onclick="sMat(${idx},${di})" id="md${idx}_${di}">${d}</button>`).join('')}</div></div>`).join('')}<div class="fb mt3" id="fbmat"></div><div style="display:none;margin-top:14px;" id="mat-fin"><button class="btn btn-p" onclick="g1GoCase()">Continuar al caso final →</button></div>`;
+}
+function sMat(idx,di){
+  if(g1mDone.includes(idx))return;
+  const it=G1MATCH[idx],ok=di===it.c;
+  document.querySelectorAll(`#mrow${idx} .mdef-btn`).forEach(b=>{b.disabled=true;b.onclick=null;});
+  document.getElementById('md'+idx+'_'+di).classList.add(ok?'correct':'wrong');
+  if(!ok)document.getElementById('md'+idx+'_'+it.c).classList.add('correct');
+  document.getElementById('mt'+idx).classList.add(ok?'matched':'wrong-m');
+  g1mDone.push(idx);if(ok)addP(1,50);
+  const fb=document.getElementById('fbmat');
+  fb.className='fb show '+(ok?'fb-ok':'fb-err');
+  fb.innerHTML=ok?`<strong>✓ Correcto</strong> — "${it.defs[it.c]}"`:`<strong>✗</strong> Correcto: <em>"${it.defs[it.c]}"</em>`;
+  if(g1mDone.length===G1MATCH.length)document.getElementById('mat-fin').style.display='block';
+}
+function g1GoCase(){g1S.step=3;rG1();}
+function rG1Case(p){
+  const q=G1CASE;ST.lastT=Date.now();
+  const total=G1MCQ.length+G1TF.length+G1MATCH.length+1;
+  const pb=progBar(total-1,total,'Actividad final');
+  p.innerHTML=`<div class="stage-badge ora">🏢 Caso Integrador (+150 pts)</div>${pb}<div class="sce-card"><div class="sce-tag">${q.tag}</div><div class="sce-title">${q.title}</div><div class="sce-body">${q.ctx}</div></div><div class="q-text">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" onclick="sG1Case(${i})" id="g1c_${i}"><div class="opt-ltr">${'ABCD'[i]}</div><div class="opt-txt">${o}</div></button>`).join('')}</div><div class="fb" id="fb-g1c"></div><div style="display:none;margin-top:14px;" id="nxt-g1c"><button class="btn btn-p" onclick="eG1()">Finalizar Reto 1 →</button></div>`;
+}
+function sG1Case(i){
+  const q=G1CASE,ok=i===q.c;
+  document.querySelectorAll('#g1-play .opt').forEach(e=>{e.disabled=true;e.onclick=null;});
+  document.getElementById('g1c_'+i).classList.add(ok?'correct':'wrong');
+  if(!ok)document.getElementById('g1c_'+q.c).classList.add('correct');
+  if(ok)addP(1,150);
+  const fb=document.getElementById('fb-g1c');
+  fb.className='fb show '+(ok?'fb-ok':'fb-err');
+  fb.innerHTML=`<strong>${ok?'✓ ¡Correcto!':'✗ Incorrecto'}</strong><br>${ok?q.ok:q.err}<br><em style="font-size:12px;opacity:.8;">${q.ins}</em>`;
+  document.getElementById('nxt-g1c').style.display='block';
+}
+function eG1(){
+  if(ST.dn[1])return;ST.dn[1]=true;clearInterval(ST.T[1]);ST.T[1]=null;
+  document.getElementById('g1-play').style.display='none';
+  document.getElementById('g1-done').style.display='block';
+  document.getElementById('g1-final').textContent=ST.s.g1+' pts';
+  document.getElementById('tab-g1').classList.add('done');
+  push();
+}
+
+// ══════════════════════════════════════
+// RETO 2 DATA
+// ══════════════════════════════════════
+// Los 8 pasos en orden CORRECTO — el usuario debe ordenarlos arrastrando/tocando
+const STEPS=[
+  'Identificación del problema',
+  'Determinación de los criterios',
+  'Ponderación de los criterios',
+  'Desarrollo de las alternativas',
+  'Análisis de las alternativas',
+  'Selección de la alternativa',
+  'Implementación de la alternativa',
+  'Evaluación de la eficacia'
+];
+
+const G2SCE=[
+  {icon:'🏭',tag:'Escenario A · Manufactura',title:'Crisis en línea de producción',
+   ctx:'Una empresa detecta <strong>22% de defectos</strong>. Diagnóstico: maquinaria obsoleta (60%), falta de capacitación (25%), control de calidad deficiente (15%). Criterios definidos: eficiencia operacional, sostenibilidad y costo.',
+   vis:`<div class="mm"><div class="mm-c">Causas del 22% de defectos</div><div class="mm-b"><div class="mm-item">Maquinaria obsoleta — 60%</div><div class="mm-item">Capacitación insuficiente — 25%</div><div class="mm-item">Control de calidad — 15%</div></div></div>`,
+   col:'var(--grn)',bg:'var(--grn-xs)',tcol:'#065F46',
+   q:'¿Qué alternativa aborda mejor la causa principal y es consistente con los criterios definidos?',
+   opts:['Despedir operarios con más defectos y contratar personal nuevo','Renovar progresivamente la maquinaria + capacitación simultánea','Tercerizar completamente la producción defectuosa','Solo implementar auditorías diarias sin modificar el proceso'],c:1,
+   ok:'✓ Aborda el 85% del problema (maquinaria 60% + capacitación 25%). Consistente con eficiencia y sostenibilidad.',err:'La alternativa correcta ataca las dos causas mayores: 60%+25% = 85%.',ins:'Elegir sin alinear con los criterios definidos es administrar a ciegas.'},
+  {icon:'🎓',tag:'Escenario B · Universidad',title:'Selección de nueva oferta académica',
+   ctx:'Una universidad evalúa tres alternativas para un nuevo programa. Criterios ponderados: demanda (35%), viabilidad financiera (30%), diferenciación (20%), tiempo (15%). La <strong>Alternativa B</strong> tiene alta viabilidad pero baja diferenciación.',
+   vis:`<div class="mm"><div class="mm-c">Análisis comparativo — Paso 5</div><div class="mm-b"><div class="mm-item">Alt. A: Media en todo</div><div class="mm-item">Alt. B: Alta viabilidad, baja diferenciación</div><div class="mm-item">Alt. C: Alta demanda, mayor tiempo</div></div></div>`,
+   col:'var(--grn)',bg:'var(--grn-xs)',tcol:'#065F46',
+   q:'¿A qué paso corresponde este análisis comparativo frente a criterios ponderados?',
+   opts:['Paso 6: Selección de la alternativa','Paso 3: Ponderación de criterios','Paso 5: Análisis de las alternativas','Paso 7: Implementación'],c:2,
+   ok:'✓ Evaluar fortalezas y debilidades de cada alternativa frente a criterios ponderados es el Paso 5.',err:'El análisis comparativo frente a criterios es el Paso 5. La selección final viene en el Paso 6.',ins:'Los criterios deben establecerse antes de ver las alternativas para evitar sesgos.'},
+  {icon:'🏛️',tag:'Escenario C · Gestión pública',title:'Decisión que no resolvió el problema',
+   ctx:'Una alcaldía implementó hace 6 meses un sistema digital para reducir filas. El <strong>40% de ciudadanos mayores de 60 años</strong> no puede acceder. Las filas se desplazaron pero no desaparecieron.',
+   vis:`<div class="mm"><div class="mm-c">Paso 8: ¿El problema fue resuelto?</div><div class="mm-b"><div class="mm-item">60% puede usar el sistema ✓</div><div class="mm-item">40% no puede acceder ✗</div><div class="mm-item">Las filas persisten parcialmente</div></div></div>`,
+   col:'var(--grn)',bg:'var(--grn-xs)',tcol:'#065F46',
+   q:'Según el proceso de toma de decisiones, ¿qué acción correcta corresponde?',
+   opts:['Declarar exitosa la decisión porque el 60% sí puede usar el sistema','Reconocer que el problema persiste y retomar desde los pasos que fallaron','Mantener la decisión e implementar más campañas de comunicación','Esperar 12 meses más antes de evaluar'],c:1,
+   ok:'✓ El Paso 8 exige verificar si el problema fue completamente corregido. Si persiste, se reinicia el ciclo.',err:'Una evaluación del 60% ignora el 40%. El Paso 8 no admite evaluaciones parciales.',ins:'Si el problema persiste, hay que identificar qué fase fue deficiente.'}
+];
+
+const VENN=[
+  {t:'Comunicar la decisión al equipo',z:'L'},
+  {t:'Comprometer a los responsables de ejecutar',z:'L'},
+  {t:'Ejecutar el plan de acción definido',z:'L'},
+  {t:'Medir resultados obtenidos',z:'R'},
+  {t:'Comparar resultados con los objetivos',z:'R'},
+  {t:'Tomar acción correctiva si hay fallas',z:'R'},
+  {t:'Involucrar a los afectados desde el inicio',z:'B'},
+  {t:'Retroalimentar el proceso decisional',z:'B'}
+];
+
+const G2MCQ=[
+  {icon:'⚙️',tag:'Paso 4 — Desarrollo',title:'¿Qué significa "desarrollar" alternativas?',col:'var(--sky)',bg:'var(--sky-xs)',tcol:'#0369A1',
+   ctx:'El <strong>Paso 4</strong> consiste en generar todas las opciones factibles <em>sin evaluarlas aún</em>. La clave es amplitud y creatividad.',
+   vis:`<div class="mm"><div class="mm-c">Paso 4: Desarrollar Alternativas</div><div class="mm-b"><div class="mm-item">Creatividad sin restricciones</div><div class="mm-item">No evaluar aún (eso es Paso 5)</div><div class="mm-item">Incluir alternativas no convencionales</div></div></div>`,
+   q:'¿Por qué es importante no evaluar las alternativas durante el Paso 4?',
+   opts:['Para ahorrar tiempo','Para evitar el sesgo de anchoring que haría comparar todo con la primera alternativa evaluada','Porque la evaluación es responsabilidad de otro departamento','Para que sea más democrático'],c:1,
+   ok:'✓ Evaluar mientras se generan introduce sesgo de anchoring: la primera alternativa se vuelve el estándar inconsciente.',err:'Evaluar durante la generación introduce sesgo de anchoring.',ins:'Separar generación (P4) de evaluación (P5) garantiza mayor objetividad.'},
+  {icon:'📊',tag:'Paso 5 — Análisis',title:'Análisis con criterios ponderados',col:'var(--sky)',bg:'var(--sky-xs)',tcol:'#0369A1',
+   ctx:'El <strong>Paso 5</strong> evalúa cada alternativa frente a los criterios ponderados del Paso 3. La alternativa que maximiza criterios de mayor peso es superior.',
+   vis:`<div class="mm"><div class="mm-c">Ejemplo: Alt. A vs Alt. B</div><div class="mm-b"><div class="mm-item">Eficiencia (peso 10): A=8, B=5</div><div class="mm-item">Costo (peso 4): A=3, B=9</div><div class="mm-item">Ponderado: A=92, B=86 → A gana</div></div></div>`,
+   q:'La Alt. A obtiene 8/10 en eficiencia (peso 10) y 3/10 en costo (peso 4). La Alt. B obtiene 5/10 y 9/10. ¿Cuál es superior?',
+   opts:['Alt. B, porque obtiene mayor calificación en costo','Alt. A, porque su puntaje ponderado es superior al maximizar el criterio de mayor peso','Alt. B, porque supera a A en más criterios','Son equivalentes'],c:1,
+   ok:'✓ Alt. A: (8×10)+(3×4)=92. Alt. B: (5×10)+(9×4)=86. Alt. A es superior.',err:'El análisis ponderado multiplica calificación × peso. Alt. A: 92. Alt. B: 86.',ins:'La ponderación existe para que los criterios más importantes pesen más en la decisión.'},
+  {icon:'🎯',tag:'Paso 6 — Selección',title:'Elegir la alternativa final',col:'var(--sky)',bg:'var(--sky-xs)',tcol:'#0369A1',
+   ctx:'El <strong>Paso 6</strong> elige la alternativa más sólida según el Paso 5. Si la superior no puede implementarse, se retorna al Paso 4.',
+   vis:`<div class="mm"><div class="mm-c">Paso 6: Selección</div><div class="mm-b"><div class="mm-item">Elegir según análisis ponderado</div><div class="mm-item">Verificar factibilidad práctica</div><div class="mm-item">Si no es factible → volver a P4</div></div></div>`,
+   q:'La Alternativa C es superior en puntaje pero requiere tecnología que la empresa no posee. ¿Qué debe hacer el administrador?',
+   opts:['Elegir C de todas formas porque tiene mayor puntaje','Regresar al Paso 4 para desarrollar o adaptar alternativas a la realidad','Eliminar los criterios que C no cumple','Seleccionar cualquier alternativa ya analizada'],c:1,
+   ok:'✓ Si la alternativa superior no es factible, se retorna al Paso 4. El proceso es iterativo.',err:'Seleccionar una alternativa no implementable invalida todo el proceso.',ins:'El proceso permite iteración cuando las restricciones prácticas impiden la opción óptima.'},
+  {icon:'🔄',tag:'Pasos 4-6 — Integración',title:'La lógica del bloque de selección',col:'var(--sky)',bg:'var(--sky-xs)',tcol:'#0369A1',
+   ctx:'Los pasos 4, 5 y 6 forman un bloque: <strong>generar sin evaluar → evaluar con rigor → elegir con evidencia</strong>.',
+   vis:`<div class="mm"><div class="mm-c">Bloque de Selección</div><div class="mm-b"><div class="mm-item">P4: Generar opciones</div><div class="mm-item">P5: Analizar con criterios</div><div class="mm-item">P6: Elegir con evidencia</div></div></div>`,
+   q:'Un administrador analiza dos alternativas y elige la que le parece mejor sin completar la tabla de criterios ponderados. ¿Qué paso saltó?',
+   opts:['El Paso 4: no generó suficientes alternativas','El Paso 5: no realizó el análisis formal frente a criterios ponderados','El Paso 6: no documentó la selección','El Paso 3: no ponderó los criterios'],c:1,
+   ok:'✓ Elegir sin el análisis formal (Paso 5) significa que la decisión se basa en intuición, no en evidencia.',err:'Elegir antes de analizar salta el Paso 5.',ins:'El Paso 5 transforma la intuición en evidencia.'}
+];
+
+let g2S={step:0,mcq:0},g2ord=[],g2vSel={};
+
+function startG2(){
+  if(!ST.tm.n){alert('Primero registra tu equipo.');gp('register');return;}
+  g2S={step:0,mcq:0};g2ord=[];g2vSel={};stT(2);
+  document.getElementById('g2-start').style.display='none';
+  document.getElementById('g2-play').style.display='block';
+  rG2();
+}
+function rG2(){
+  const p=document.getElementById('g2-play');if(!p)return;
+  if(g2S.step===0)rG2Ord(p);
+  else if(g2S.step===1){if(g2S.mcq>=G2SCE.length){g2S.step=2;rG2();return;}rG2SCE(p);}
+  else if(g2S.step===2)rG2Venn(p);
+  else{
+    const li=g2S.mcq-G2SCE.length;
+    if(li>=G2MCQ.length){eG2();return;}
+    rG2MCQ(p);
+  }
+}
+
+// ── ORDENAMIENTO — FIX COMPLETO ──
+function rG2Ord(p){
+  g2ord=[];
+  // Mezclar los pasos en orden aleatorio para que el estudiante los ordene
+  const shuffled=[...STEPS].sort(()=>Math.random()-.5);
+  p.innerHTML=`
+    <div class="stage-badge grn">🔢 Ordenamiento de los 8 pasos</div>
+    <div class="alert a-grn mb3"><strong>Instrucción:</strong> Toca los pasos de la lista de abajo <strong>en el orden correcto</strong> (del 1 al 8). Cada paso en posición correcta suma <strong>+25 pts</strong>. Puedes deshacer el último con ↺.</div>
+    <div style="margin-bottom:6px;font-size:12px;font-weight:600;color:var(--ink3);">📋 Tu secuencia (${0}/8):</div>
+    <div class="ord-zone" id="ord-z"><span style="color:var(--mut);font-size:13px;padding:4px;" id="ord-ph">Toca los pasos en el orden correcto...</span></div>
+    <div style="margin-top:12px;font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:6px;">🔀 Pasos disponibles:</div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;" id="ord-pool">
+      ${shuffled.map((s,i)=>`<div class="chip" id="chip_${i}" data-step="${s}" onclick="pickOrd('${s.replace(/'/g,"\\'")}',${i})">${s}</div>`).join('')}
+    </div>
+    <div class="flex gap2 fw mt4">
+      <button class="btn btn-g" onclick="chkOrd()">✓ Verificar orden</button>
+      <button class="btn btn-ghost btn-sm" onclick="undoOrd()">↺ Deshacer último</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetOrd()">🗑 Reiniciar</button>
+    </div>
+    <div class="fb mt3" id="fb-ord"></div>
+  `;
+}
+
+function pickOrd(s,chipIdx){
+  if(g2ord.map(o=>o.s).includes(s))return;
+  const el=document.getElementById('chip_'+chipIdx);
+  if(!el||el.classList.contains('placed'))return;
+  el.classList.add('placed');
+  g2ord.push({s,chipIdx});
+  renderOrdZone();
+}
+
+function undoOrd(){
+  if(!g2ord.length)return;
+  const last=g2ord.pop();
+  const el=document.getElementById('chip_'+last.chipIdx);
+  if(el)el.classList.remove('placed');
+  renderOrdZone();
+}
+
+function resetOrd(){
+  g2ord=[];
+  document.querySelectorAll('#ord-pool .chip').forEach(c=>c.classList.remove('placed'));
+  renderOrdZone();
+}
+
+function renderOrdZone(){
+  const z=document.getElementById('ord-z');if(!z)return;
+  document.querySelector('[style*="Tu secuencia"]')&&(document.querySelector('[style*="Tu secuencia"]').previousElementSibling||document.querySelector('.stage-badge'));
+  // Actualizar contador
+  const lbl=document.querySelector('#g2-play [style*="Tu secuencia"]')||document.querySelector('#g2-play .stage-badge+div+div');
+  if(lbl)lbl.textContent=`📋 Tu secuencia (${g2ord.length}/8):`;
+  if(!g2ord.length){
+    z.classList.remove('has');
+    z.innerHTML='<span style="color:var(--mut);font-size:13px;padding:4px;" id="ord-ph">Toca los pasos en el orden correcto...</span>';
+    return;
+  }
+  z.classList.add('has');
+  z.innerHTML=g2ord.map((o,i)=>`<div class="chip" style="cursor:default;"><div class="chip-n">${i+1}</div>${o.s}</div>`).join('');
+}
+
+function chkOrd(){
+  if(g2ord.length<8){
+    const fb=document.getElementById('fb-ord');
+    fb.className='fb show fb-info';
+    fb.innerHTML=`⚠️ Selecciona los <strong>8 pasos</strong> antes de verificar. Llevas ${g2ord.length}/8.`;
+    return;
+  }
+  let cor=0;
+  g2ord.forEach((o,i)=>{if(o.s===STEPS[i])cor++;});
+  addP(2,cor*25);
+  const fb=document.getElementById('fb-ord');
+  fb.className='fb show '+(cor===8?'fb-ok':cor>=5?'fb-info':'fb-err');
+  const ordenCorrect=STEPS.map((s,i)=>`<div style="font-size:11px;padding:2px 0;"><strong>${i+1}.</strong> ${s}</div>`).join('');
+  fb.innerHTML=`<strong>${cor}/8 correctos · +${cor*25} pts</strong>${cor<8?`<br><br><strong>Orden correcto:</strong><div style="margin-top:6px;">${ordenCorrect}</div>`:'<br>🎉 ¡Orden perfecto!'}<br><br><button class="btn btn-g mt2" onclick="g2S.step=1;g2S.mcq=0;rG2()">Continuar a escenarios →</button>`;
+}
+
+function rG2SCE(p){
+  const q=G2SCE[g2S.mcq];ST.lastT=Date.now();
+  p.innerHTML=`<div class="stage-badge grn">🏭 Escenario ${g2S.mcq+1}/${G2SCE.length}</div>`+mkMCQ(q,'g2s'+g2S.mcq+'_','sG2SCE',progBar(g2S.mcq+1,G2SCE.length+1+G2MCQ.length,'Escenario '+(g2S.mcq+1)));
+}
+function sG2SCE(i){
+  const idx=g2S.mcq,q=G2SCE[idx],ok=i===q.c,b=ok&&(Date.now()-ST.lastT)<90000?50:0;
+  addP(2,ok?150+b:30);
+  selOpt('g2s'+idx+'_',i,q.c,ok,`<strong>${ok?'✓ ¡Correcto!':'✗ Incorrecto'}</strong>${ok&&b?' <span style="background:#FCD34D;color:#92400E;padding:2px 7px;border-radius:10px;font-size:11px;">⚡ bono</span>':''}<br>${ok?q.ok:q.err}<br><em style="font-size:12px;opacity:.8;">${q.ins}</em>`,()=>{g2S.mcq++;rG2();});
+}
+
+function rG2Venn(p){
+  g2vSel={};
+  p.innerHTML=`
+    <div class="stage-badge pur">⭕ Diagrama de Venn — Clasificación</div>
+    <div class="alert a-pur mb3"><strong>Clasifica cada actividad</strong> en la categoría correcta. Puedes cambiar tu respuesta antes de verificar. Solo al pulsar "Verificar" se confirman.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;text-align:center;font-size:11px;font-weight:700;">
+      <div style="background:rgba(14,165,233,.1);border:2px solid var(--sky);border-radius:var(--rs);padding:8px;color:var(--sky);">📘 Solo P7<br><span style="font-size:9px;font-weight:400;">Implementación</span></div>
+      <div style="background:rgba(139,92,246,.08);border:2px solid var(--pur);border-radius:var(--rs);padding:8px;color:var(--pur);">⭕ P7 y P8<br><span style="font-size:9px;font-weight:400;">Ambos pasos</span></div>
+      <div style="background:rgba(16,185,129,.08);border:2px solid var(--grn);border-radius:var(--rs);padding:8px;color:var(--grn);">📗 Solo P8<br><span style="font-size:9px;font-weight:400;">Evaluación</span></div>
+    </div>
+    ${VENN.map((it,i)=>`
+      <div class="vrow" id="vr${i}">
+        <div class="vrow-text" id="vt${i}">${it.t}</div>
+        <div class="vrow-btns">
+          <button class="vzb vzb-L" onclick="vSel(${i},'L')" id="vb${i}_L">📘 P7</button>
+          <button class="vzb vzb-B" onclick="vSel(${i},'B')" id="vb${i}_B">⭕ P7+P8</button>
+          <button class="vzb vzb-R" onclick="vSel(${i},'R')" id="vb${i}_R">📗 P8</button>
+        </div>
+      </div>`).join('')}
+    <div class="flex gap2 fw mt4">
+      <button class="btn btn-g" onclick="chkVenn()">✓ Verificar clasificación</button>
+    </div>
+    <div class="fb mt3" id="fb-venn"></div>
+  `;
+}
+function vSel(i,z){
+  g2vSel[i]=z;
+  ['L','B','R'].forEach(z2=>{
+    const b=document.getElementById('vb'+i+'_'+z2);if(!b)return;
+    b.className='vzb vzb-'+z2+(z2===z?' sel-'+z2:'');
+  });
+}
+function chkVenn(){
+  const total=Object.keys(g2vSel).length;
+  if(total<VENN.length){
+    const fb=document.getElementById('fb-venn');
+    fb.className='fb show fb-info';
+    fb.innerHTML=`⚠️ Clasifica todas las actividades antes de verificar. (${total}/${VENN.length})`;
+    return;
+  }
+  let cor=0;
+  const lbl={L:'Solo Implementación (P7)',B:'Ambos pasos (P7+P8)',R:'Solo Evaluación (P8)'};
+  VENN.forEach((it,i)=>{
+    const ok=g2vSel[i]===it.z;if(ok)cor++;
+    const vt=document.getElementById('vt'+i);if(vt)vt.className='vrow-text '+(ok?'correct':'wrong');
+    ['L','B','R'].forEach(z2=>{const b=document.getElementById('vb'+i+'_'+z2);if(b){b.disabled=true;b.onclick=null;}});
+    if(!ok){const cb=document.getElementById('vb'+i+'_'+it.z);if(cb)cb.style.cssText='background:var(--grn-xs);border-color:var(--grn);color:#065F46;font-weight:800;';}
+  });
+  addP(2,cor*19);
+  const fb=document.getElementById('fb-venn');
+  fb.className='fb show '+(cor===VENN.length?'fb-ok':cor>4?'fb-info':'fb-err');
+  fb.innerHTML=`<strong>${cor}/${VENN.length} correctos · +${cor*19} pts</strong>
+    ${cor<VENN.length?`<details style="margin-top:8px;"><summary style="cursor:pointer;font-size:12px;font-weight:600;">Ver respuestas correctas</summary><div style="margin-top:6px;">${VENN.map(it=>`<div style="font-size:11px;padding:3px 0;">• ${it.t} → <strong>${lbl[it.z]}</strong></div>`).join('')}</div></details>`:'🎉 ¡Clasificación perfecta!'}
+    <br><button class="btn btn-g mt3" onclick="g2S.step=3;g2S.mcq=G2SCE.length;rG2()">Continuar a preguntas avanzadas →</button>`;
+}
+
+function rG2MCQ(p){
+  const li=g2S.mcq-G2SCE.length,q=G2MCQ[li];ST.lastT=Date.now();
+  p.innerHTML=`<div class="stage-badge" style="background:var(--sky-xs);border-color:#BAE6FD;color:#0369A1;">🎯 MCQ Avanzado ${li+1}/${G2MCQ.length}</div>`+mkMCQ(q,'g2a'+li+'_','sG2MCQ',progBar(li,G2MCQ.length,'Pregunta '+(li+1)+' de '+G2MCQ.length));
+}
+function sG2MCQ(i){
+  const li=g2S.mcq-G2SCE.length,q=G2MCQ[li],ok=i===q.c,b=ok&&(Date.now()-ST.lastT)<60000?50:0;
+  addP(2,ok?100+b:0);
+  selOpt('g2a'+li+'_',i,q.c,ok,`<strong>${ok?'✓ ¡Correcto!':'✗ Incorrecto'}</strong>${ok&&b?' <span style="background:#FCD34D;color:#92400E;padding:2px 7px;border-radius:10px;font-size:11px;">⚡ bono</span>':''}<br>${ok?q.ok:q.err}<br><em style="font-size:12px;opacity:.8;">${q.ins}</em>`,()=>{g2S.mcq++;rG2();});
+}
+function eG2(){
+  if(ST.dn[2])return;ST.dn[2]=true;clearInterval(ST.T[2]);ST.T[2]=null;
+  document.getElementById('g2-play').style.display='none';
+  document.getElementById('g2-done').style.display='block';
+  document.getElementById('g2-final').textContent=(ST.s.g1+ST.s.g2)+' pts acumulados';
+  document.getElementById('tab-g2').classList.add('done');push();
+}
+
+// ══════════════════════════════════════
+// RETO 3 — CRUCIGRAMA CORREGIDO
+// ══════════════════════════════════════
+/*
+  DISEÑO VERIFICADO LETRA A LETRA — Grid 10 filas × 10 cols (índices 0-9)
+
+  HORIZONTALES:
+  1. DECISION  r:0  c:0→7   D-E-C-I-S-I-O-N
+  2. CRITERIO  r:4  c:0→7   C-R-I-T-E-R-I-O
+  3. PROCESO   r:7  c:0→6   P-R-O-C-E-S-O
+
+  VERTICALES:
+  4. EVALUAR   r:0→6  c:9   E-V-A-L-U-A-R   (columna 9, separada de las H)
+  5. PONDERA   r:0→6  c:8   P-O-N-D-E-R-A   (columna 8, separada de las H)
+  6. SELECCION r:0→8  c:9   — conflicto con V4, usar c diferente
+
+  Usar solo 3 V en columnas 8 y 9 (fuera del rango c:0-7 de las H):
+  4. EVALUAR  c:9 r:0-6
+  5. PONDERA  c:8 r:0-6
+  6. ANALIZA  c:8 r:4-10 — CONFLICTO con V5 en c8
+
+  SOLUCIÓN FINAL: V4 en c9, V5 en c8, V6 usar otra columna.
+  Las H van de c0-c7 (8 letras) o c0-c6 (7 letras).
+  Columnas libres para V: c8, c9.
+  Solo caben 2 verticales sin solapamiento entre sí si usan distintas columnas.
+  Para una tercera, hacerla cruzar correctamente con una H.
+
+  CRUCE CORRECTO:
+  DECISION: r0  posiciones c0=D c1=E c2=C c3=I c4=S c5=I c6=O c7=N
+  CRITERIO: r4  posiciones c0=C c1=R c2=I c3=T c4=E c5=R c6=I c7=O
+  PROCESO:  r7  posiciones c0=P c1=R c2=O c3=C c4=E c5=S c6=O
+
+  Vertical que cruza DECISION en c4:
+    r0 c4 = 'S' → buscar palabra vertical que empiece con 'S' en r0
+    SOLUCION (8): S-O-L-U-C-I-O-N → r0-r7 c4
+    ✓ DECISION[4]='S' = SOLUCION[0]='S' ✓
+
+  Vertical que cruza CRITERIO en r4:
+    SOLUCION en c4: r4 c4 = 'U' (S[0]O[1]L[2]U[3]C[4]I[5]O[6]N[7] → [4]='C')
+    Espera: SOLUCION r0→r7, r4 = SOLUCION[4] = 'C'... 
+    SOLUCION= S[r0] O[r1] L[r2] U[r3] C[r4] I[r5] O[r6] N[r7]
+    CRITERIO r4 c4 = 'E'
+    Necesitamos V en c4 con 'E' en r4: DECISION r0 c4='S', CRITERIO r4 c4='E'
+    Una vertical en c4: letra en r0='S', letra en r4='E' → buscar palabra 5+ letras:
+    Posición [0]='S', posición[4]='E': no hay palabra estándar de admin con ese patrón fácil.
+
+  APPROACH SIMPLIFICADO — Sin cruces forzados, todas las palabras en zonas separadas:
+  H1: r0 c0-7  DECISION
+  H2: r3 c0-7  CRITERIO  
+  H3: r6 c0-6  PROCESO
+  V4: c9 r0-6  EVALUAR   (columna aislada)
+  V5: c9 r7-9  … no, conflicto c9 con V4
+  
+  FINAL DEFINITIVO — 3H + 3V en zonas completamente separadas:
+  H1: r0  c0-7  DECISION   (8L)
+  H2: r4  c0-7  CRITERIO   (8L)
+  H3: r8  c0-6  PROCESO    (7L)
+  V4: c9  r0-6  EVALUAR    (7L) — col 9 no toca ninguna H (H van hasta c7)
+  V5: c9  r7-10 → conflicto vertical con V4 en misma col
+  
+  USA DOS COLUMNAS DISTINTAS:
+  V4: c8  r0-6  PONDERA    (7L)
+  V5: c9  r0-6  EVALUAR    (7L)
+  V6: necesita col distinta → c8 y c9 ocupadas r0-6. Para r7+: ninguna H llega a c8-c9.
+  V6: c8  r7-9  nope, conflicto PONDERA en c8 r0-6 y V6 c8 r7+
+  
+  SOLO 5 PALABRAS + 1 CRUCE:
+  Cruce válido: PROCESO r8 c0-6
+    c3=PROCESO[3]='C'
+  Vertical en c3 que tenga 'C' en r8:
+    Si V empieza en r0, r8=V[8] → necesita palabra de al menos 9 letras con letra [8]='C': SELECCION (9L) = S[0]E[1]L[2]E[3]C[4]C[5]I[6]O[7]N[8] → [8]='N' ✗
+    PREDICCION (9L) → muy larga
+  
+  Cruce DECISION c3='I': V en c3 con 'I' en r0
+    IDENTIFICA? No. INICIO? I[0]N[1]I[2]C[3]I[4]O[5] — [0]='I' ✓ pero 'INICIO' no es término técnico clave
+    IMPLEMENTAR(10)→ muy largo
+  
+  DECISIÓN FINAL: Grid 10×10, 3 horizontales + 2 verticales en cols aisladas + 1 cruce:
+  H1: r0  c0-7  DECISION
+  H2: r4  c0-7  CRITERIO
+  H3: r8  c0-6  PROCESO
+  V4: c9  r0-6  EVALUAR   (col 9, libre de H)
+  V5: c8  r0-6  PONDERA   (col 8, libre de H)
+  V6: cruce con H2 (CRITERIO r4): c5, r4=CRITERIO[5]='R'
+      Vertical en c5 con 'R' en r4: empieza en r1 → V[3]='R'
+      CRIT+ERIO → c5 r4 = 'R'
+      Palabra vertical en c5: longitud min 4, letra[r4-rStart]='R'
+      Si empieza r1: [3]='R' → ?-?-?-R-... = PARA (4), CARGO(5)[2]='R'✗
+      Si empieza r2: [2]='R' → ?-?-R-... = CRITERIO c5='R', V empieza r2, [2]='R' → PROCESO? no.
+      ORDEN (5): O[0]R[1]D[2]E[3]N[4] → [2]='D' ✗
+      Si empieza r0: [4]='R' → ?-?-?-?-R = PODER[4]='R'✓ → PODER c5 r0-4: P[r0]O[r1]D[r2]E[r3]R[r4]
+      DECISION c5='I', PODER r0 c5='P' → CONFLICTO: celdas distintas ✓ (r0 c5 = 'I' from DECISION, 'P' from PODER) → CONFLICTO ✗
+      
+  OK. GRID LIMPIO SIN CRUCES — 6 palabras en zonas completamente separadas:
+  Grid: 11 filas × 11 cols
+  H1: r0   c0-7   DECISION   num=1
+  H2: r5   c0-7   CRITERIO   num=2
+  H3: r9   c0-6   PROCESO    num=5
+  V4: c8   r0-6   EVALUAR    num=3
+  V5: c9   r0-6   PONDERA    num=4
+  V6: c10  r0-6   ANALIZA    num=6  ← "ANALIZA" = 7 letras
+  
+  VERIFICACIÓN:
+  - H1 usa c0-c7 en r0; V4,V5,V6 usan c8,c9,c10 → NO HAY CONFLICTO ✓
+  - H2 usa c0-c7 en r5; V4,V5,V6 usan c8,c9,c10 en r0-6, r5 está en ese rango pero en cols distintas → NO HAY CONFLICTO ✓
+  - H3 usa c0-c6 en r9; V4,V5,V6 terminan en r6 → NO HAY CONFLICTO ✓
+  - V4,V5,V6 están en columnas distintas (8,9,10) → NO HAY CONFLICTO ✓
+  
+  ✅ DISEÑO VÁLIDO
+*/
+
+const CW_ROWS=11,CW_COLS=11;
+
+const CW_STRUCT=[
+  {w:'DECISION', r:0, c:0, dir:'H', num:1, pts:50, solved:false},
+  {w:'CRITERIO', r:5, c:0, dir:'H', num:2, pts:50, solved:false},
+  {w:'PROCESO',  r:9, c:0, dir:'H', num:5, pts:50, solved:false},
+  {w:'EVALUAR',  r:0, c:8, dir:'V', num:3, pts:50, solved:false},
+  {w:'PONDERA',  r:0, c:9, dir:'V', num:4, pts:50, solved:false},
+  {w:'ANALIZA',  r:0, c:10,dir:'V', num:6, pts:50, solved:false}
+];
+
+// Construir grid de celdas activas
+const CW_GRID=(()=>{
+  const g=Array.from({length:CW_ROWS},()=>Array(CW_COLS).fill(null));
+  CW_STRUCT.forEach(wd=>{
+    for(let i=0;i<wd.w.length;i++){
+      const r=wd.dir==='H'?wd.r:wd.r+i;
+      const c=wd.dir==='H'?wd.c+i:wd.c;
+      if(r<CW_ROWS&&c<CW_COLS)g[r][c]='';
+    }
+  });
+  return g;
+})();
+
+const CW_NUMS={};
+CW_STRUCT.forEach(wd=>{CW_NUMS[wd.r+','+wd.c]=(CW_NUMS[wd.r+','+wd.c]||[]).concat(wd.num);});
+
+const CW_CLUES={
+  across:[
+    {n:1,clue:'Proceso de elegir la mejor opción disponible para resolver un problema (8 letras)',w:'DECISION'},
+    {n:2,clue:'Factor o estándar que define qué hace buena a una alternativa (8 letras)',w:'CRITERIO'},
+    {n:5,clue:'Secuencia de 8 pasos que forman un ciclo de mejora continua en administración (7 letras)',w:'PROCESO'}
+  ],
+  down:[
+    {n:3,clue:'Paso 8: Comprobar si la decisión resolvió el problema; reiniciar el ciclo si persiste (7 letras)',w:'EVALUAR'},
+    {n:4,clue:'Paso 3: Asignar peso relativo a cada criterio según su importancia (7 letras)',w:'PONDERA'},
+    {n:6,clue:'Paso 5: Examinar fortalezas y debilidades de cada opción frente a los criterios (7 letras)',w:'ANALIZA'}
+  ]
+};
+
+let cwUG,cwSel=null,cwDir='H';
+
+function initCW(){
+  cwUG=Array.from({length:CW_ROWS},(_,r)=>Array.from({length:CW_COLS},(_,c)=>CW_GRID[r][c]===null?null:''));
+  cwSel=null;cwDir='H';
+}
+
+// ── RETO 3 STATE ──
+const G3TF=[
+  {icon:'📢',ctx:'El <strong>Paso 7</strong> incluye comunicar la decisión, comprometer a los responsables y ejecutar el plan. Sin comunicar el porqué, surge resistencia pasiva.',
+   q:'Una decisión puede implementarse exitosamente aunque los responsables no hayan sido informados del porqué.',a:false,
+   ok:'✓ El compromiso requiere comprensión del porqué.',err:'Sin entender el porqué, los responsables ejecutan sin convicción.'},
+  {icon:'📊',ctx:'La <strong>evaluación de eficacia</strong> (Paso 8) no es cierre formal. Es donde la organización aprende. Si el problema persiste aunque sea parcialmente, el proceso continúa.',
+   q:'Si la evaluación revela una mejora del 60% (el problema persiste parcialmente), lo correcto es declarar la decisión exitosa y cerrar el proceso.',a:false,
+   ok:'✓ Una evaluación parcial no es completa. El problema persiste si no se alcanzó el objetivo.',err:'El Paso 8 evalúa si el problema fue resuelto completamente, no si hubo algún progreso.'},
+  {icon:'🔄',ctx:'El proceso se describe como <strong>ciclo</strong> porque cada decisión genera datos que se convierten en insumos del siguiente proceso. No termina: se retroalimenta.',
+   q:'Una organización que implementó y evaluó exitosamente una decisión puede considerar que el proceso terminó definitivamente.',a:false,
+   ok:'✓ Las condiciones cambian constantemente. Una solución hoy puede generar nuevas brechas mañana.',err:'El ciclo continúa porque el entorno cambia.'},
+  {icon:'🏢',ctx:'La <strong>implementación</strong> requiere microdecisiones constantes: asignación de recursos, manejo de resistencias, ajustes de ejecución.',
+   q:'La implementación (Paso 7) es puramente operativa y no requiere tomar nuevas decisiones.',a:false,
+   ok:'✓ La implementación está llena de microdecisiones sobre ejecución.',err:'Sin decidir sobre ejecución, la implementación falla.'},
+  {icon:'⚙️',ctx:'Cuando el Paso 8 revela fallas, se retoma el proceso desde el <strong>paso deficiente</strong>, no necesariamente desde el Paso 1.',
+   q:'Cada vez que el Paso 8 revela que el problema persiste, el administrador debe obligatoriamente reiniciar desde el Paso 1.',a:false,
+   ok:'✓ Se retoma desde el paso donde se detectó la falla, no desde el principio.',err:'Reiniciar desde el Paso 1 siempre sería extremadamente ineficiente.'}
+];
+
+const G3MCQ=[
+  {icon:'📢',tag:'Paso 7 — Implementación',title:'La comunicación como parte de la decisión',col:'var(--ora)',bg:'var(--ora-xs)',tcol:'#92400E',
+   ctx:'Implementar no es solo ejecutar. Es <strong>comunicar, comprometer y habilitar</strong> a los responsables.',
+   vis:`<div class="mm"><div class="mm-c">Paso 7: Implementación</div><div class="mm-b"><div class="mm-item">Comunicar a los afectados</div><div class="mm-item">Comprometer a los responsables</div><div class="mm-item">Ejecutar y monitorear</div></div></div>`,
+   q:'¿Cuál es la consecuencia directa de implementar sin comunicar adecuadamente?',
+   opts:['La decisión pierde su validez legal','Se reduce el compromiso y aumenta la resistencia al cambio','El proceso debe reiniciarse desde el Paso 1','La evaluación posterior se vuelve innecesaria'],c:1,
+   ok:'✓ Sin comunicación previa, las personas generan resistencia pasiva.',err:'Ausencia de comunicación = ausencia de compromiso = fracaso de implementación.',ins:'Implementar sin comunicar es ejecutar sin equipo.'},
+  {icon:'📊',tag:'Paso 8 — El ciclo que aprende',title:'Evaluar es aprender',col:'var(--ora)',bg:'var(--ora-xs)',tcol:'#92400E',
+   ctx:'El Paso 8 no es el "final" — es donde la organización <strong>aprende</strong>. Si funcionó, genera datos para el siguiente ciclo.',
+   vis:`<div class="mm"><div class="mm-c">Paso 8: Evaluar Eficacia</div><div class="mm-b"><div class="mm-item">¿El problema fue resuelto? Sí → nuevo ciclo</div><div class="mm-item">No → retornar al paso deficiente</div><div class="mm-item">La organización aprende en ambos casos</div></div></div>`,
+   q:'¿Por qué el proceso de toma de decisiones se describe como ciclo y no como secuencia que termina?',
+   opts:['Porque siempre se cometen errores','Porque cada decisión genera información que alimenta futuros procesos','Porque las organizaciones no pueden tomar decisiones definitivas','Porque la implementación siempre falla la primera vez'],c:1,
+   ok:'✓ Cada decisión genera datos que alimentan el siguiente ciclo decisional.',err:'El ciclo existe porque las consecuencias crean nueva información.',ins:'La organización que decide, evalúa y aprende — avanza.'},
+  {icon:'🔄',tag:'Ciclo completo',title:'El proceso como sistema integrado',col:'var(--ora)',bg:'var(--ora-xs)',tcol:'#92400E',
+   ctx:'Los 8 pasos funcionan como sistema: <strong>P1–3: diagnóstico · P4–6: selección · P7–8: ejecución y aprendizaje</strong>.',
+   vis:`<div class="mm"><div class="mm-c">Sistema integrado de 8 pasos</div><div class="mm-b"><div class="mm-item">1–3: Diagnóstico y criterios</div><div class="mm-item">4–6: Alternativas y selección</div><div class="mm-item">7–8: Ejecución y aprendizaje</div></div></div>`,
+   q:'La evaluación revela que el problema persiste. El análisis técnico fue correcto pero las alternativas generadas (Paso 4) eran limitadas. ¿Desde qué paso retomar?',
+   opts:['Desde el Paso 1, siempre que el problema persista','Desde el Paso 4, porque allí está la falla identificada','Desde el Paso 8, repitiendo solo la evaluación','Desde el Paso 6, eligiendo otra alternativa del mismo conjunto'],c:1,
+   ok:'✓ La falla está en el Paso 4. Se retoma desde allí con más creatividad.',err:'No se reinicia desde el Paso 1 si la falla es específica.',ins:'La eficiencia del ciclo está en identificar con precisión el punto de falla.'}
+];
+
+const G3CASE={
+  icon:'🔄',tag:'Caso Integrador Final',title:'EMPRESA TEXTIL DEL CARIBE: Ciclo completo',
+  ctx:`<p style="margin-bottom:10px;">Una empresa textil tiene tiempo de entrega de <strong>21 días</strong> vs competidores a <strong>14 días</strong>. Criterios ponderados: velocidad (35%), costo logístico (30%), calidad (20%), flexibilidad (15%). Implementaron optimización de distribución. Tras 3 meses: <strong>16 días</strong> — mejoró, pero sigue por encima de 14.</p>`,
+  q:'Aplicando el Paso 8 correctamente, ¿qué acción corresponde?',
+  opts:['Declarar exitoso porque se redujo de 21 a 16 días','Reconocer que el problema persiste (16 > 14), analizar qué paso fue deficiente y retomar el ciclo','Implementar la misma solución otros 3 meses','Cambiar los criterios para que 16 días sea aceptable'],c:1,
+  ok:'✓ El Paso 8 evalúa frente al objetivo (14 días). 16 > 14: el problema persiste. Se retoma el ciclo.',err:'Una mejora parcial no es solución completa. El Paso 8 compara contra el objetivo original.',ins:'El ciclo se retroalimenta con nuevos datos para la siguiente iteración.',pts:200
+};
+
+let g3S={step:0},g3tfI=0,g3mcqI=0;
+
+function startG3(){
+  if(!ST.tm.n){alert('Primero registra tu equipo.');gp('register');return;}
+  g3S={step:0};g3tfI=0;g3mcqI=0;
+  CW_STRUCT.forEach(w=>w.solved=false);initCW();stT(3);
+  document.getElementById('g3-start').style.display='none';
+  document.getElementById('g3-play').style.display='block';
+  rG3();
+}
+function rG3(){
+  const p=document.getElementById('g3-play');if(!p)return;
+  if(g3S.step===0)rCW(p);
+  else if(g3S.step===1){if(g3tfI>=G3TF.length){g3S.step=2;rG3();return;}rG3TF(p);}
+  else if(g3S.step===2){if(g3mcqI>=G3MCQ.length){g3S.step=3;rG3();return;}rG3MCQ(p);}
+  else rG3Case(p);
+}
+
+// ── CRUCIGRAMA ──
+function rCW(p){
+  const cellSz=`clamp(30px,7vw,42px)`;
+  let gridHTML='';
+  for(let r=0;r<CW_ROWS;r++){
+    for(let c=0;c<CW_COLS;c++){
+      const cell=CW_GRID[r][c];
+      if(cell===null){
+        gridHTML+=`<div class="cw-cell black"></div>`;
+      } else {
+        const nums=CW_NUMS[r+','+c];
+        const numHtml=nums?`<span class="cw-num">${nums.join(',')}</span>`:'';
+        const isSolved=CW_STRUCT.some(w=>w.solved&&cwInWord(w,r,c));
+        gridHTML+=`<div class="cw-cell white${isSolved?' solved':''}" id="cw${r}_${c}" onclick="cwClick(${r},${c})">${numHtml}<span class="cw-letter" id="cwl${r}_${c}">${cwUG[r][c]||''}</span></div>`;
+      }
+    }
+  }
+  const clH=CW_CLUES.across.map(cl=>`<div class="cw-clue${cl.solved?' solved-clue':''}" id="clh${cl.n}" onclick="cwFocusClue(${cl.n},'H')"><div class="cw-clue-n">${cl.n}</div><div class="cw-clue-txt"><strong>${cl.n}A.</strong> ${cl.clue}</div></div>`).join('');
+  const clV=CW_CLUES.down.map(cl=>`<div class="cw-clue${cl.solved?' solved-clue':''}" id="clv${cl.n}" onclick="cwFocusClue(${cl.n},'V')"><div class="cw-clue-n">${cl.n}</div><div class="cw-clue-txt"><strong>${cl.n}V.</strong> ${cl.clue}</div></div>`).join('');
+
+  p.innerHTML=`
+    <div class="stage-badge ora">🔠 Crucigrama — 6 palabras clave (+50 pts c/u)</div>
+    <div class="alert a-ora mb3">Toca una celda y escribe con el teclado. Toca la misma celda dos veces para cambiar dirección H↔V. Toca las pistas para ir directo a la palabra.</div>
+    <div class="cw-outer">
+      <div class="cw-grid" id="cw-grid" style="grid-template-columns:repeat(${CW_COLS},${cellSz});">${gridHTML}</div>
+    </div>
+    <div class="cw-clues">
+      <div><h4>Horizontal →</h4>${clH}</div>
+      <div><h4>Vertical ↓</h4>${clV}</div>
+    </div>
+    <div class="fb mt3" id="fb-cw"></div>
+    <div class="flex gap2 fw mt3">
+      <button class="btn btn-o" onclick="chkCW()">✓ Verificar crucigrama</button>
+      <button class="btn btn-ghost btn-sm" onclick="cwClear()">↺ Borrar todo</button>
+      <button class="btn btn-ghost btn-sm" onclick="g3S.step=1;rG3()">Saltar → actividades</button>
+    </div>
+  `;
+  const hi=document.getElementById('cw-inp');
+  if(hi){hi.value='';hi.oninput=cwHIn;hi.onkeydown=cwHKey;}
+}
+
+function cwInWord(wd,r,c){
+  for(let i=0;i<wd.w.length;i++){
+    const wr=wd.dir==='H'?wd.r:wd.r+i,wc=wd.dir==='H'?wd.c+i:wd.c;
+    if(wr===r&&wc===c)return true;
+  }return false;
+}
+function cwClick(r,c){
+  if(CW_GRID[r][c]===null)return;
+  if(cwSel&&cwSel.r===r&&cwSel.c===c){
+    // Cambiar dirección
+    cwDir=cwDir==='H'?'V':'H';
+  } else {
+    cwSel={r,c};
+  }
+  cwHL();
+  const hi=document.getElementById('cw-inp');
+  if(hi){hi.value='';try{hi.focus();}catch(e){}}
+}
+function cwHL(){
+  document.querySelectorAll('.cw-cell:not(.black)').forEach(el=>el.classList.remove('active','word-hi'));
+  document.querySelectorAll('.cw-clue').forEach(e=>e.classList.remove('active-clue'));
+  if(!cwSel)return;
+  const a=document.getElementById('cw'+cwSel.r+'_'+cwSel.c);if(a)a.classList.add('active');
+  const wd=CW_STRUCT.find(w=>{
+    if(w.dir!==cwDir)return false;
+    return cwDir==='H'
+      ?(w.r===cwSel.r&&cwSel.c>=w.c&&cwSel.c<w.c+w.w.length)
+      :(w.c===cwSel.c&&cwSel.r>=w.r&&cwSel.r<w.r+w.w.length);
+  });
+  if(wd){
+    for(let i=0;i<wd.w.length;i++){
+      const r=wd.dir==='H'?wd.r:wd.r+i,c=wd.dir==='H'?wd.c+i:wd.c;
+      const ce=document.getElementById('cw'+r+'_'+c);
+      if(ce&&!ce.classList.contains('active'))ce.classList.add('word-hi');
+    }
+    const clEl=document.getElementById((wd.dir==='H'?'clh':'clv')+wd.num);
+    if(clEl)clEl.classList.add('active-clue');
+  }
+}
+function cwHIn(){
+  const hi=document.getElementById('cw-inp');
+  const val=hi.value.replace(/[^a-zA-Z]/g,'').toUpperCase();
+  if(val&&cwSel){cwSet(cwSel.r,cwSel.c,val.slice(-1));cwAdv();}
+  hi.value='';
+}
+function cwHKey(e){
+  if(e.key==='Backspace'){
+    if(cwSel){cwSet(cwSel.r,cwSel.c,'');cwBack();}e.preventDefault();
+  }else if(e.key==='ArrowRight'){cwMov(0,1);e.preventDefault();}
+  else if(e.key==='ArrowLeft'){cwMov(0,-1);e.preventDefault();}
+  else if(e.key==='ArrowDown'){cwMov(1,0);e.preventDefault();}
+  else if(e.key==='ArrowUp'){cwMov(-1,0);e.preventDefault();}
+}
+function cwSet(r,c,l){
+  if(r<0||r>=CW_ROWS||c<0||c>=CW_COLS)return;
+  if(!cwUG[r]||CW_GRID[r][c]===null)return;
+  cwUG[r][c]=l;
+  const el=document.getElementById('cwl'+r+'_'+c);if(el)el.textContent=l;
+}
+function cwAdv(){
+  if(!cwSel)return;
+  const nr=cwSel.r+(cwDir==='V'?1:0),nc=cwSel.c+(cwDir==='H'?1:0);
+  if(nr<CW_ROWS&&nc<CW_COLS&&CW_GRID[nr]?.[nc]!==null){cwSel={r:nr,c:nc};cwHL();}
+}
+function cwBack(){
+  if(!cwSel)return;
+  const nr=cwSel.r-(cwDir==='V'?1:0),nc=cwSel.c-(cwDir==='H'?1:0);
+  if(nr>=0&&nc>=0&&CW_GRID[nr]?.[nc]!==null){cwSel={r:nr,c:nc};cwHL();}
+}
+function cwMov(dr,dc){
+  if(!cwSel)return;
+  const nr=cwSel.r+dr,nc=cwSel.c+dc;
+  if(nr>=0&&nr<CW_ROWS&&nc>=0&&nc<CW_COLS&&CW_GRID[nr]?.[nc]!==null){cwSel={r:nr,c:nc};cwHL();}
+}
+function cwFocusClue(num,dir){
+  cwDir=dir;
+  const wd=CW_STRUCT.find(w=>w.num===num&&w.dir===dir);
+  if(wd){cwSel={r:wd.r,c:wd.c};cwHL();const hi=document.getElementById('cw-inp');if(hi){hi.value='';try{hi.focus();}catch(e){}}}
+}
+function cwClear(){
+  initCW();
+  for(let r=0;r<CW_ROWS;r++)for(let c=0;c<CW_COLS;c++){const el=document.getElementById('cwl'+r+'_'+c);if(el)el.textContent='';}
+  document.querySelectorAll('.cw-cell.white').forEach(e=>{e.classList.remove('solved','active','word-hi');});
+}
+function chkCW(){
+  let newSolved=0;
+  CW_STRUCT.forEach(wd=>{
+    if(wd.solved)return;
+    let ok=true;
+    for(let i=0;i<wd.w.length;i++){
+      const r=wd.dir==='H'?wd.r:wd.r+i,c=wd.dir==='H'?wd.c+i:wd.c;
+      if((cwUG[r]?.[c]||'')!==wd.w[i]){ok=false;break;}
+    }
+    if(ok){
+      wd.solved=true;newSolved++;addP(3,wd.pts);
+      for(let i=0;i<wd.w.length;i++){
+        const r=wd.dir==='H'?wd.r:wd.r+i,c=wd.dir==='H'?wd.c+i:wd.c;
+        const el=document.getElementById('cw'+r+'_'+c);if(el)el.classList.add('solved');
+      }
+      const clEl=document.getElementById((wd.dir==='H'?'clh':'clv')+wd.num);
+      if(clEl)clEl.classList.add('solved-clue');
+    }
+  });
+  const tot=CW_STRUCT.filter(w=>w.solved).length;
+  const fb=document.getElementById('fb-cw');
+  fb.className='fb show '+(newSolved>0?'fb-ok':'fb-info');
+  fb.innerHTML=`<strong>${tot}/${CW_STRUCT.length} palabras${newSolved>0?' — +'+newSolved+' nuevas (+'+newSolved*50+' pts)':' — sin cambios'}</strong><br>${tot===CW_STRUCT.length?'🎉 ¡Crucigrama completo!':'Sigue completando o avanza a las actividades.'}
+    <br><br><button class="btn btn-o btn-sm mt2" onclick="g3S.step=1;rG3()">Continuar a actividades finales →</button>`;
+}
+
+function rG3TF(p){
+  const q=G3TF[g3tfI];ST.lastT=Date.now();
+  const pb=progBar(g3tfI,G3TF.length+G3MCQ.length+1,'Actividad '+(g3tfI+1)+' de '+(G3TF.length+G3MCQ.length+1));
+  p.innerHTML=`<div class="stage-badge pur">✅ V/F Avanzado ${g3tfI+1}/${G3TF.length}</div>`+mkTF(q,'g3tf'+g3tfI+'_','sG3TF',pb);
+}
+function sG3TF(v){
+  const q=G3TF[g3tfI],ok=(v===q.a);if(ok)addP(3,75);
+  selTFr('g3tf'+g3tfI+'_',v,ok,`<strong>${ok?'✓ ¡Correcto!':'✗ Incorrecto'}</strong><br>${ok?q.ok:q.err}`,()=>{g3tfI++;rG3();});
+}
+function rG3MCQ(p){
+  const q=G3MCQ[g3mcqI];ST.lastT=Date.now();
+  const pb=progBar(G3TF.length+g3mcqI,G3TF.length+G3MCQ.length+1,'Actividad '+(G3TF.length+g3mcqI+1)+' de '+(G3TF.length+G3MCQ.length+1));
+  p.innerHTML=`<div class="stage-badge ora">🎯 Profundización ${g3mcqI+1}/${G3MCQ.length}</div>`+mkMCQ(q,'g3m'+g3mcqI+'_','sG3M',pb);
+}
+function sG3M(i){
+  const q=G3MCQ[g3mcqI],ok=i===q.c,b=ok&&(Date.now()-ST.lastT)<60000?30:0;
+  addP(3,ok?100+b:0);
+  selOpt('g3m'+g3mcqI+'_',i,q.c,ok,`<strong>${ok?'✓ ¡Correcto!':'✗ Incorrecto'}</strong>${ok&&b?' <span style="background:#FCD34D;color:#92400E;padding:2px 7px;border-radius:10px;font-size:11px;">⚡ bono</span>':''}<br>${ok?q.ok:q.err}<br><em style="font-size:12px;opacity:.8;">${q.ins}</em>`,()=>{g3mcqI++;rG3();});
+}
+function rG3Case(p){
+  const q=G3CASE;ST.lastT=Date.now();
+  p.innerHTML=`<div class="stage-badge grn">🔄 Caso Integrador Final (+200 pts)</div><div class="sce-card"><div class="sce-tag">${q.tag}</div><div class="sce-title">${q.title}</div><div class="sce-body">${q.ctx}</div></div><div class="q-text">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" onclick="sG3Case(${i})" id="g3ca_${i}"><div class="opt-ltr">${'ABCD'[i]}</div><div class="opt-txt">${o}</div></button>`).join('')}</div><div class="fb" id="fb-g3ca"></div><div style="display:none;margin-top:14px;" id="nxt-g3ca"><button class="btn btn-p" onclick="eG3()">Finalizar experiencia →</button></div>`;
+}
+function sG3Case(i){
+  const q=G3CASE,ok=i===q.c;
+  document.querySelectorAll('#g3-play .opt').forEach(e=>{e.disabled=true;e.onclick=null;});
+  document.getElementById('g3ca_'+i).classList.add(ok?'correct':'wrong');
+  if(!ok)document.getElementById('g3ca_'+q.c).classList.add('correct');
+  if(ok)addP(3,200);
+  const fb=document.getElementById('fb-g3ca');
+  fb.className='fb show '+(ok?'fb-ok':'fb-err');
+  fb.innerHTML=`<strong>${ok?'✓ ¡Correcto!':'✗ Incorrecto'}</strong><br>${ok?q.ok:q.err}<br><em style="font-size:12px;opacity:.8;">${q.ins}</em>`;
+  document.getElementById('nxt-g3ca').style.display='block';
+}
+function eG3(){
+  if(ST.dn[3])return;ST.dn[3]=true;clearInterval(ST.T[3]);ST.T[3]=null;
+  document.getElementById('g3-play').style.display='none';
+  document.getElementById('g3-done').style.display='block';
+  const total=ST.s.g1+ST.s.g2+ST.s.g3;
+  document.getElementById('g3-final').textContent=total+' pts';
+  document.getElementById('tab-g3').classList.add('done');
+  push();launchConfetti();
+}
+
+// ══════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════
+let aOk=false;
+function tv(id,eid){const el=document.getElementById(id);if(!el)return;el.type=el.type==='password'?'text':'password';const e=document.getElementById(eid);if(e)e.textContent=el.type==='password'?'👁':'🙈';}
+function chkA(){
+  const v=document.getElementById('a-pass').value,err=document.getElementById('a-err');
+  if(sh(v)===gH()){
+    aOk=true;
+    document.getElementById('adm-lock').style.display='none';
+    document.getElementById('adm-panel').style.display='block';
+    document.getElementById('a-pass').value='';
+    if(err)err.style.display='none';
+    aRef();
+  }else{
+    if(err)err.style.display='block';
+    document.getElementById('a-pass').value='';
+  }
+}
+function aOut(){aOk=false;document.getElementById('adm-lock').style.display='block';document.getElementById('adm-panel').style.display='none';}
+async function aRef(){
+  await syncLB();
+  const s=document.getElementById('a-status');if(!s)return;
+  const rows=gRows(),tot=rows.reduce((a,r)=>a+r.tot,0);
+  s.innerHTML=`<div style="margin-bottom:10px;font-size:13px;color:rgba(255,255,255,.6);">Total pts: <strong style="color:white;">${tot}</strong></div>${rows.map(r=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px;"><span>${r.i} ${r.n}</span><span style="color:rgba(255,255,255,.4);">R1:${r.g1} R2:${r.g2} R3:${r.g3}</span><strong style="color:#FCD34D;">${r.tot}</strong></div>`).join('')}<div style="margin-top:6px;font-size:10px;opacity:.3;">${new Date().toLocaleTimeString('es')}</div>`;
+}
+function aExpCSV(){
+  const rows=gRows();let csv='Equipo,Reto1,Reto2,Reto3,Total\n';
+  rows.forEach(r=>{csv+=`${r.n},${r.g1},${r.g2},${r.g3},${r.tot}\n`;});
+  const b=new Blob([csv],{type:'text/csv'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='decision_olimpica_resultados.csv';a.click();URL.revokeObjectURL(a.href);
+}
+async function aRstPts(){
+  if(!confirm('¿Confirma reiniciar todos los puntajes?'))return;
+  lb=iLB();await pLB();renderLB();
+  document.getElementById('winner-block').style.display='none';
+  alert('✅ Puntajes reiniciados.');aRef();
+}
+async function aFull(){
+  if(!confirm('¿Confirma reinicio completo de sesión?'))return;
+  lb=iLB();await pLB();renderLB();
+  resetForNewTeam();
+  ST.tm={n:'',k:''};
+  document.getElementById('reg-form').style.display='block';
+  document.getElementById('reg-done').style.display='none';
+  document.getElementById('reg-num').value='';
+  document.getElementById('reg-badge').style.display='none';
+  document.getElementById('winner-block').style.display='none';
+  alert('✅ Reinicio completo.');aRef();
+}
+function aChgPass(){
+  const o=document.getElementById('a-old').value,n=document.getElementById('a-new').value.trim(),c=document.getElementById('a-cf').value.trim();
+  const m=document.getElementById('a-pmsg');
+  const show=(t,col,bg)=>{m.style.display='block';m.style.color=col;m.style.background=bg;m.style.border='1px solid '+col;m.textContent=t;setTimeout(()=>m.style.display='none',4000);};
+  if(!o||!n||!c){show('Completa todos los campos.','#7F1D1D','#FEF2F2');return;}
+  if(sh(o)!==gH()){show('Clave actual incorrecta.','#7F1D1D','#FEF2F2');document.getElementById('a-old').value='';return;}
+  if(n.length<6){show('Mínimo 6 caracteres.','#7F1D1D','#FEF2F2');return;}
+  if(n!==c){show('Las claves no coinciden.','#7F1D1D','#FEF2F2');return;}
+  sH(sh(n));show('✅ Clave actualizada.','#065F46','#ECFDF5');
+  ['a-old','a-new','a-cf'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+(async()=>{await syncLB();})();
+</script>
+</body>
+</html>
